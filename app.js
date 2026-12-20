@@ -11,7 +11,7 @@ picker.addEventListener('keydown',e=>{
 });
 picker.addEventListener('focusout',e=>{if(e.relatedTarget&&!picker.contains(e.relatedTarget))picker.open=false});
 
-const amount=document.querySelector('input'),group=document.querySelector('nav select'),cards=[...document.querySelectorAll('article')];
+const amount=document.querySelector('input'),group=document.querySelector('nav select'),cards=[...document.querySelectorAll('article:not([data-exclusive])')];
 const dateUS=document.getElementById('usDate');
 if(dateUS) dateUS.oninput=filter;
 function filter(){

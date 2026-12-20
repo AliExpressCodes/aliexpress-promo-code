@@ -16,6 +16,12 @@ with tempfile.TemporaryDirectory() as d:
         assert len(pages)==14
         for loc,s in pages.items():
             n=us if loc=='en-US' else total
+            if loc=='_site':
+                assert s.count('<article data-exclusive ')==us-total
+                assert ('id="usa-exclusive"' in s)==(us>total)
+                assert s.split('<tbody>')[1].split('</tbody>')[0].count('class="tapcode"')==total
+                assert s.count('class="tapcode"')==total+us
+                continue
             assert s.count('<article ')==n and s.count('class="tapcode"')==2*n and '@@' not in s
             if not n: assert 'IFP' not in s
             assert s.count('hreflang=')==15

@@ -52,8 +52,11 @@ for o in rows('coupons.csv','campaign code discount_usd minimum_usd rule custome
 
 import discovery
 records=[discovery.record(o,campaigns[o['campaign']],base) for o in offers]
+def scopes(loc):
+    return (loc,'global','en-US') if loc=='en' else (loc,'global')
+
 def local_items(loc):
-    return [r for scope in (loc,'global') for r in records if r['scope']==scope]
+    return [r for scope in scopes(loc) for r in records if r['scope']==scope]
 
 def period(c):
     zone='PT' if c['timezone']=='America/Los_Angeles' else c['timezone']
@@ -66,16 +69,17 @@ def render(loc,page):
     template=Path('templates',loc+'.html').read_text()
     button=Path('templates',lang+'.button').read_text()
     cards=[]; table=[]; dates=[]; active=[]
-    for scope in (loc,'global'):
+    for scope in scopes(loc):
         group=[]
         for o in offers:
             c=campaigns[o['campaign']]
             if c['scope']!=scope:continue
-            active.append(o)
+            separate = loc=='en' and scope=='en-US'
+            if not separate:active.append(o)
             us=scope=='en-US'
             prefix='USA · ' if us else ''
             when=period(c)
-            if prefix+when not in dates:dates.append(prefix+when)
+            if not separate and prefix+when not in dates:dates.append(prefix+when)
             buyer=o['customer']
             who=esc(labels['customers'][buyer])
             label='USA exclusive' if us and buyer=='any' else prefix+who
@@ -84,10 +88,19 @@ def render(loc,page):
             discount=f'<bdi dir="ltr">${saving}</bdi>'
             condition=f'{esc(labels[rule])} <bdi dir="ltr">${minimum}</bdi>'
             tap=button.replace('@@code@@',o['code'])
-            attr=f'data-start="{c["start"]}" data-end="{c["end"]}" data-min="{minimum}" data-off="{saving}" data-rule="{rule}" data-group="{buyer if buyer!="any" else ""}"'
+            extra='data-exclusive ' if separate else ''
+            attr=extra+f'data-start="{c["start"]}" data-end="{c["end"]}" data-min="{minimum}" data-off="{saving}" data-rule="{rule}" data-group="{buyer if buyer!="any" else ""}"'
             group.append(f'<article {attr}><small>{label}</small><strong>{esc(labels["discount"])} {discount}</strong>{condition}<p class="validity">{when}</p><div>{tap}</div></article>')
-            table.append(f'<tr><td>{tap}</td><td>{discount}</td><td>{condition}{badge}</td></tr>')
+            if not separate:table.append(f'<tr><td>{tap}</td><td>{discount}</td><td>{condition}{badge}</td></tr>')
         if group:
+            if loc=='en' and scope=='en-US':
+                usa = ('<h2 id="usa-exclusive" class="usTitle">USA exclusive codes</h2>'
+                       '<p>For US shipping addresses only. These offers are separate from the Global calculator. '
+                       '<a href="en-US/">Compare US offers</a></p>'
+                       '<section id="usCards" aria-labelledby="usa-exclusive">'+''.join(group)+'</section>')
+                template=template.replace('<nav class="jump">','<nav class="jump"><a href="#usa-exclusive">USA exclusive codes</a>')
+                template=template.replace('</table></section>', '</table></section>'+usa,1)
+                continue
             if loc=='en-US':cards.append('<h2 class="usTitle">USA exclusive codes</h2>' if scope==loc else '<h2>Global promo codes</h2>')
             attrs=' id="usCards"' if scope=='en-US' else ''
             cards.append(f'<section{attrs}>'+''.join(group)+'</section>')
