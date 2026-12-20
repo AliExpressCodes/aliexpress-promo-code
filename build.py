@@ -50,6 +50,11 @@ for o in rows('coupons.csv','campaign code discount_usd minimum_usd rule custome
     if not 0<Decimal(o['discount_usd'])<=Decimal(o['minimum_usd']):raise ValueError(o)
     if c['active'] and o['enabled']=='1':offers.append(o)
 
+import discovery
+records=[discovery.record(o,campaigns[o['campaign']],base) for o in offers]
+def local_items(loc):
+    return [r for scope in (loc,'global') for r in records if r['scope']==scope]
+
 def period(c):
     zone='PT' if c['timezone']=='America/Los_Angeles' else c['timezone']
     return f'<bdi dir="ltr">{c["start"]} – {c["end"]} ({esc(zone)})</bdi>'
@@ -99,32 +104,35 @@ def render(loc,page):
                 values['faq']+='<details><summary>'+esc(special['question'])+'</summary><p>'+esc(special['answer'])+'</p></details>'
             else:template=template.replace('</ol>','</ol><p class="example">'+esc(special['example'])+'</p>')
     template=template.replace('id="status"',f'id="status" data-label="{esc(page["offers"])}"')
+    template=discovery.enhance(template,loc,local_items(loc),base,labels)
     return re.sub('@@([a-z-]+)@@',lambda m:values[m[1]],template)
 
-def head(loc,p):
+def head(loc,p,body):
     url=base+paths[loc]
     title,desc=esc(p['title']),esc(p['description'])
     links=''.join(f'<link rel="alternate" hreflang="{l}" href="{esc(base+path)}">' for l,path in {**paths,'x-default':'/'}.items())
     data={'@context':'https://schema.org','@type':'WebPage','name':p['title'],'description':p['description'],'url':url,'inLanguage':loc,'image':base+'/promo.webp','isPartOf':{'@type':'WebSite','name':pages['en']['title'],'url':base+'/'}}
+    discovery.structured(data,body,local_items(loc),loc,base)
     schema=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
     return f"""<!doctype html><html lang="{loc}" dir="{'rtl' if loc.startswith('ar') else 'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{esc(url)}">{links}
+{discovery.verification()}<link rel="alternate" type="application/json" href="{esc(base)}/coupons.json"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{esc(url)}">{links}
 <meta name="robots" content="max-image-preview:large"><meta property="og:type" content="website">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{esc(url)}"><meta property="og:image" content="{esc(base)}/promo.webp">
 <meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{schema}</script>"""
 
 out.mkdir(exist_ok=True)
-for f in ('app.js','style.css','promo.webp'):shutil.copy(f,out)
+for f in ('app.js','calculator.js','style.css','promo.webp'):shutil.copy(f,out)
 shutil.copytree('flags',out/'flags',dirs_exist_ok=True)
 for loc,p in pages.items():
     folder=out/paths[loc].strip('/')
     folder.mkdir(exist_ok=True)
     prefix='' if loc=='en' else '../'
-    content=head(loc,p)+f'<link rel="stylesheet" href="{prefix}style.css"></head><body>'+render(loc,p)+f'<script src="{prefix}app.js"></script></body></html>'
+    body=render(loc,p)
+    content=head(loc,p,body)+f'<link rel="stylesheet" href="{prefix}style.css"></head><body>'+body+f'<script src="{prefix}app.js"></script></body></html>'
     (folder/'index.html').write_text(content)
 (out/'en').mkdir(exist_ok=True)
 (out/'en/index.html').write_text('<!doctype html><meta http-equiv="refresh" content="0;url=../"><a href="../">Global</a>')
-(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+esc(base+p)+'</loc></url>' for p in paths.values())+'</urlset>')
+discovery.publish(out,base,records,campaigns,now,paths,pages)
 print('Built',len(pages),'pages with',len(offers),'active offers at',now.isoformat())

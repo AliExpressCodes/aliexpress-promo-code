@@ -74,3 +74,13 @@ button.tapcode{display:inline-flex;align-items:center;justify-content:center;gap
 #usCards article{border-top:4px solid #2454a1}#usCards small{color:#163c83;font-weight:bold}#usDate{min-width:0}
 
 .shop-link{margin:16px 0 20px;text-align:center}.shop-link a{display:inline-block;font-weight:700;padding:11px 24px}
+.trust{color:#33495d;font-size:14px;line-height:1.6}
+.resources{margin:12px 0;gap:8px}
+.resources a,.reference a{font-size:14px;background:#e1eae8;color:#103d39;font-weight:bold;padding:7px 11px}
+.resources a:hover,.reference a:hover{background:#103d39;color:white}
+.reference{overflow-wrap:anywhere}
+.reference h2{margin-top:22px}
+.reference label{display:block;margin:14px 0}
+.reference input,.reference select{border:1px solid #99b0b8}
+.reference output{display:block;color:#155943;font-weight:bold}
+.shop-link small{display:block;margin:0 0 8px}

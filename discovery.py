@@ -1,0 +1,145 @@
+"""Shared facts used by the HTML, JSON feeds and search markup."""
+from pathlib import Path
+from datetime import datetime, date, time, timezone
+from zoneinfo import ZoneInfo
+from decimal import Decimal
+from html import escape as e, unescape
+import json, os, re, subprocess, hashlib
+
+trust={line.split('|')[0]:line.split('|')[1:] for line in Path('content/trust.txt').read_text().splitlines()}
+titles={'new-user':'New customer codes','existing-user':'Returning customer codes','usa-coupons':'US savings guide','coupon-not-working':'Code troubleshooting','sale-calendar':'Sale calendar','coupon-calculator':'Coupon calculator','about':'About us','contact':'Contact','review-policy':'Review policy','affiliate-disclosure':'Affiliate disclosure'}
+def updated():
+    stamp=subprocess.run(['git','log','-1','--format=%ct','--','content','templates','coupons.csv','campaigns.csv','build.py','discovery.py'],capture_output=True,text=True).stdout.strip()
+    if stamp:return datetime.fromtimestamp(int(stamp),timezone.utc).date().isoformat()
+    return datetime.fromtimestamp(max(p.stat().st_mtime for p in [Path('coupons.csv'),Path('campaigns.csv'),*Path('content').glob('*')]),timezone.utc).date().isoformat()
+modified=updated()
+
+def verification():
+    tags=''
+    settings=json.loads(Path('content/verification.json').read_text())
+    for name,var in [('google-site-verification','GOOGLE_VERIFICATION'),('msvalidate.01','BING_VERIFICATION')]:
+        token=os.getenv(var) or settings[name]
+        if token:
+            if not re.fullmatch('[a-zA-Z0-9_=-]{6,200}',token):raise ValueError(name)
+            tags+=f'<meta name="{name}" content="{token}">'
+    return tags
+
+def record(o,c,base):
+    scope=c['scope']
+    return dict(code=o['code'],campaign=o['campaign'],scope=scope,customer=o['customer'],
+        discount=float(o['discount_usd']),minimum_order=float(o['minimum_usd']),minimum_inclusive=o['rule']=='gte',
+        currency='USD',valid_from=c['start'],valid_until=c['end'],timezone=c['timezone'],
+        status='within_date_window',checkout_verified_at=None,source='Publisher submission',
+        url=base+('/' if scope in ('global','en') else '/'+scope+'/')+'#coupons')
+
+def amount(x):
+    return '$'+format(Decimal(str(x)).normalize(),'f')
+
+def qualify(r,v):
+    return v>=r['minimum_order'] if r['minimum_inclusive'] else v>r['minimum_order']
+
+def guides(base):
+    return '<nav class="resources" lang="en" dir="ltr">'+''.join(f'<a href="{base}/{k}/">{v}</a>' for k,v in titles.items())+f'<a href="{base}/coupons.json">JSON</a><a href="{base}/llms.txt">llms.txt</a></nav>'
+
+def enhance(body,loc,items,base,labels):
+    lang=loc[:2]
+    disclosure,note,stamp,order,save,after,question,links=trust[lang]
+    info=f'<p class="trust">{disclosure}<br>{note} · {stamp} <time datetime="{modified}">{modified}</time></p>'
+    body=body.replace('@@announcement@@',info+'@@announcement@@').replace('<p class="shop-link">',f'<p class="shop-link"><small>{disclosure}</small>')
+    blocks=[]
+    for scope in (loc,'global'):
+        pool=[r for r in items if r['scope']==scope]
+        for value in [30,100,150,300,420,700]:
+            valid=[r for r in pool if qualify(r,value)]
+            if not valid:continue
+            best=max(valid,key=lambda r:r['discount'])
+            if any(best['code']==code for code,_ in blocks):continue
+            tag=labels['customers'][best['customer']] if best['customer']!='any' else ''
+            scope_label='USA' if scope=='en-US' else 'Global' if scope=='global' else scope
+            line=f'<li><b>{scope_label} · {order} {amount(value)}</b> {e(tag)}<br><code dir="ltr">{best["code"]}</code> · {save} {amount(best["discount"])} · {after} {amount(Decimal(value)-Decimal(str(best["discount"])))}</li>'
+            blocks.append((best['code'],line))
+            if len(blocks)>=3:break
+        if len(blocks)>=3:break
+    if blocks:
+        demo=f'<section class="guide"><h2>{question}</h2><ul class="examples">'+''.join(x[1] for x in blocks)+'</ul></section>'
+        body=body.replace('<section class="guide" id="how-to">',demo+'<section class="guide" id="how-to">')
+    return body+f'<footer><b>{links}</b>{guides(base)}</footer>'
+
+def crumbs(base,url,title):
+    return {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':u} for i,(n,u) in enumerate([('Global',base+'/'),(title,url)],1)]}
+
+def structured(page,body,items,loc,base):
+    page['dateModified']=modified
+    if loc!='en':page['breadcrumb']=crumbs(base,page['url'],page['name'])
+    def offer(r):
+        def boundary(k,end):
+            dt=datetime.combine(date.fromisoformat(r[k]),time(23,59,59) if end else time.min,ZoneInfo(r['timezone']))
+            return dt.isoformat()
+        op='≥' if r['minimum_inclusive'] else '>'
+        return {'@type':'Offer','name':r['code'],'url':page['url']+'#coupons',
+            'description':f'{amount(r["discount"])} off eligible orders {op} {amount(r["minimum_order"])} USD. Scope: {r["scope"]}. Customer: {r["customer"]}. Subject to checkout eligibility.',
+            'validFrom':boundary('valid_from',False),'validThrough':boundary('valid_until',True),
+            'eligibleTransactionVolume':{'@type':'PriceSpecification','minPrice':float(Decimal(str(r['minimum_order']))+(0 if r['minimum_inclusive'] else Decimal('0.01'))),'priceCurrency':'USD'},
+            **({'eligibleRegion':'US'} if r['scope']=='en-US' else {})}
+    if items:
+        page['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[{'@type':'ListItem','position':i,'item':offer(r)} for i,r in enumerate(items,1)]}
+    qs=re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',body)
+    if qs:
+        page['hasPart']={'@type':'FAQPage','@id':page['url']+'#faq','inLanguage':loc,'mainEntity':[{'@type':'Question','name':unescape(q),'acceptedAnswer':{'@type':'Answer','text':unescape(a)}} for q,a in qs]}
+    return page
+
+def table(items):
+    if not items:return '<p>No matching offers in the current date window.</p>'
+    rows=''
+    for r in items:
+        op='≥' if r['minimum_inclusive'] else '&gt;'
+        tag='Global' if r['scope']=='global' else r['scope']
+        rows+=f'<li><code dir="ltr">{r["code"]}</code> · {amount(r["discount"])} off · {op} {amount(r["minimum_order"])} USD · {tag} · {r["valid_from"]} – {r["valid_until"]} ({r["timezone"]})</li>'
+    return '<ul>'+rows+'</ul>'
+
+def write_guides(out,base,items,campaigns,now):
+    docs={}
+    for slug,kind,lead in [('new-user','new','Check that your account qualifies for a first-order promotion. Compare any automatic welcome discount with the code before paying.'),('existing-user','returning','Sign in with the account you have used before. Check the eligible subtotal after any seller discounts. A first-order offer may disappear after sign-in.')]:
+        docs[slug]=lead+'<h2>Offers for this account type</h2>'+table([r for r in items if r['customer']==kind])+'<h2>Other offers to check</h2><p>These offers have no stated account type. Eligibility is decided at checkout.</p>'+table([r for r in items if r['customer']=='any'])
+    us=[r for r in items if r['scope']=='en-US']
+    examples=[]
+    for value in [15,40,70,100,200,300,420]:
+        valid=[r for r in us if qualify(r,value)]
+        if valid:
+            r=max(valid,key=lambda r:r['discount'])
+            examples.append(f'<li>At {amount(value)}, try <code>{r["code"]}</code> for {amount(r["discount"])} off. Estimated subtotal {amount(Decimal(value)-Decimal(str(r["discount"])))}.</li>')
+    docs['usa-coupons']='For a US shipping address, compare the US-only tiers first. Selecting USD does not make a global code valid in the US. <a href="../en-US/">Open the US codes and dates</a><h2>US order examples</h2>'+('<ul>'+''.join(examples)+'</ul>' if examples else '<p>No current US-only offers.</p>')+'<p>These estimates exclude shipping and taxes. Compare the final order total, especially if adding an item to reach a discount tier.</p>'
+    docs['coupon-not-working']='Start with the exact message shown at checkout.<h2>Minimum not met</h2><p>Check the eligible merchandise subtotal. A strict “over” threshold excludes the exact amount. Remove ineligible products from the calculation.</p><h2>Not available for this account or region</h2><p>Check the shipping country and first-order status. Changing the display currency does not change eligibility.</p><h2>Expired or fully redeemed</h2><p>Check the campaign time zone. An offer can run out before its closing date. Remove it and try another eligible code.</p><h2>No change to the total</h2><p>Compare the order breakdown before and after applying one code. Check whether another discount disappeared. If needed, contact AliExpress support through your order, without sharing passwords or payment details.</p>'
+    cal=[]
+    for k,c in campaigns.items():
+        if c['enabled']!='1':continue
+        day=now.astimezone(ZoneInfo(c['timezone'])).date().isoformat()
+        status='Upcoming' if day<c['start'] else 'Ended' if day>c['end'] else 'In date window'
+        cal.append(f'<li><b>{e(k)} · {status}</b> · {c["scope"]}<br>{c["start"]} through {c["end"]} · {c["timezone"]}</li>')
+    docs['sale-calendar']='Campaigns supplied to this guide, not a complete store calendar. Both dates are inclusive in the time zone shown. Scheduled refreshes may be delayed.<ul>'+''.join(cal)+'</ul>'
+    docs['coupon-calculator']='Compare offers for an eligible subtotal in USD. Choose the offer pool, not the currency of your cart. A US offer requires a US delivery address.<label>Offer pool<select id="market"><option value="global">Global</option><option value="en-US">USA exclusive</option></select></label><label>Account<select id="buyer"><option value="returning">Returning</option><option value="new">New</option></select></label><label>Eligible subtotal (USD)<input type="number" min="0" step="0.01" value="100" id="sum"></label><output id="result" aria-live="polite"></output><p>Estimates exclude delivery charges and taxes. The highest eligible discount is selected without stacking codes. Account restrictions may still apply.</p><script src="../calculator.js" defer></script>'
+    docs['about']='An independent guide to AliExpress promo codes. We publish offer thresholds, dates and examples in USD. Regional pages translate the global list. The US page adds US-only offers. We are not AliExpress and cannot access your orders.'
+    docs['contact']='To report a code that no longer works, include the code, destination country and exact error message. Reports are public. Never post order numbers, addresses, account details or payment information.<p><a href="https://github.com/AliExpressCodes/aliexpress-promo-code/issues/new">Report a problem on GitHub</a></p><p>For delivery, returns or refunds, open the order in your AliExpress account. We cannot handle individual orders.</p>'
+    docs['review-policy']='The publisher supplies campaign terms. The build checks dates, duplicate entries, discount amounts and minimums. A date check is not a checkout test.<h2>What the data means</h2><p>Global is a list label, not worldwide eligibility. “Any” means no specific buyer type was supplied. A null verification date means no checkout check is recorded. The update date refers to an editorial change, not a successful purchase.</p><h2>Corrections</h2><p>Use the contact page to report restrictions. An editor can correct the threshold or disable an offer. Scheduled builds remove expired codes from listings, the calculator and the feed.</p>'
+    docs['affiliate-disclosure']='We may earn a commission when you buy through an AliExpress shopping link. The image and shopping button on the coupon pages use an affiliate link. Check the final price and seller terms on AliExpress before you pay.'
+    for key,body in docs.items():
+        path=out/key
+        path.mkdir(exist_ok=True)
+        title='AliExpress · '+titles[key]
+        url=base+'/'+key+'/'
+        desc=e(re.sub('<[^>]+>',' ',body.split('<')[0])[:160])
+        schema=json.dumps({'@context':'https://schema.org','@type':{'about':'AboutPage','contact':'ContactPage'}.get(key,'WebPage'),'url':url,'name':title,'breadcrumb':crumbs(base,url,title)})
+        (path/'index.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><link rel="stylesheet" href="../style.css">{verification()}<script type="application/ld+json">{schema}</script><body><a href="../">← Global promo codes</a><main class="reference"><section class="guide"><h1>{title}</h1><small>Updated {modified} · Publisher supplied · Not checkout tested</small>{body}</section></main>{guides(base)}</body></html>'''.replace('</ul></p>','</ul>').replace('</script></p>','</script>'))
+
+def publish(out,base,items,campaigns,now,paths,pages):
+    write_guides(out,base,items,campaigns,now)
+    feed={'store':'AliExpress','updated':modified,'terms':'Dates inclusive. Availability depends on the shipping destination, eligible products, account and remaining quota. Global is not a guarantee of worldwide eligibility. Any means no customer restriction supplied.','offers':items}
+    (out/'coupons.json').write_text(json.dumps(feed,ensure_ascii=False,indent=2))
+    links={**{paths[k]:v['title'] for k,v in pages.items()},**{'/'+k+'/':v for k,v in titles.items()}}
+    (out/'llms.txt').write_text('# AliExpress promo codes\n\n> Independent guide. USD thresholds. Check eligibility at checkout.\n\n## Data\n\n- [Coupon data]('+base+'/coupons.json)\n\n## Pages\n\n'+''.join(f'- [{v}]({base}{k})\n' for k,v in links.items()))
+    (out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+e(base+k)+'</loc></url>' for k in links)+'</urlset>')
+    key=Path('indexnow-key.txt').read_text().strip()
+    if not re.fullmatch('[a-f0-9]{32}',key):raise ValueError('IndexNow key format')
+    (out/(key+'.txt')).write_text(key)
+    hashes={k:hashlib.sha256((out/k.strip('/')/'index.html').read_bytes()).hexdigest() for k in links}
+    (out/'versions.json').write_text(json.dumps(hashes))

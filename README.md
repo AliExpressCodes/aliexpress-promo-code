@@ -29,3 +29,9 @@ python3 -m http.server 8000 --directory _site
 
 ## رابط التسوق
 غيّر url في ملف content/shop.json لتحديث رابط الصورة وزر التسوق في جميع الصفحات.
+
+## الفهرسة والمصادر
+- تُولّد ملفات coupons.json وllms.txt وsitemap.xml تلقائيًا. تمثل حالة العروض نافذة التواريخ فقط. حقل checkout_verified_at فارغ لأننا لم نسجل اختبار دفع.
+- ضع محتوى وسوم HTML العامة فقط في content/verification.json. استخدم ملكية URL prefix في Google Search Console، ثم أكمل التحقق بحسابك وأرسل رابط sitemap.xml إلى Google وBing. لا تضع أي كلمة مرور أو مفتاح API خاص في المستودع.
+- المفتاح العام في indexnow-key.txt يخص مسار هذا الموقع. يرسل سير النشر عناوين الصفحات المتغيّرة إلى IndexNow بعد النشر. راجع خطوة Notify IndexNow في Actions. لا تعني الاستجابة الناجحة أن الصفحة فُهرست.
+- صفحات الأدلة الإنجليزية في discovery.py، وترجمات إفصاح العمولة ومصدر البيانات في content/trust.txt. يُستمد تاريخ التحديث التحريري من سجل Git للملفات المؤثرة في المحتوى.
