@@ -116,7 +116,17 @@ def write_guides(out,base,items,campaigns,now):
         day=now.astimezone(ZoneInfo(c['timezone'])).date().isoformat()
         status='Upcoming' if day<c['start'] else 'Ended' if day>c['end'] else 'In date window'
         cal.append(f'<li><b>{e(k)} · {status}</b> · {c["scope"]}<br>{c["start"]} through {c["end"]} · {c["timezone"]}</li>')
-    docs['sale-calendar']='Campaigns supplied to this guide, not a complete store calendar. Both dates are inclusive in the time zone shown. Scheduled refreshes may be delayed.<ul>'+''.join(cal)+'</ul>'
+    calendar_image='december-2026.webp'
+    (out/calendar_image).write_bytes(Path(calendar_image).read_bytes())
+    docs['sale-calendar']='''AliExpress December 2026 promotion dates in Pacific Time. Offers vary by destination.
+<h2>December 2026</h2>
+<figure class="sale-poster">
+<a href="../december-2026.webp" target="_blank" rel="noopener" aria-label="Open the full-size December 2026 calendar in a new tab"><img src="../december-2026.webp" width="1200" height="2413" fetchpriority="high" alt="AliExpress December 2026 calendar, promotion timeline and regional offers"></a>
+<figcaption>Tap the calendar to enlarge it. Payday dates vary by region.</figcaption>
+</figure>
+<h2>December promotions (PT)</h2>
+<ul><li>Nov 30 – Dec 3 · Cyber Monday</li><li>Dec 7–13 · Gift Season / Christmas Sale</li><li>Dec 15–18 · Snowfall Offers / Sunshine Savings / Los Reyes Magos</li><li>Dec 20–23 · Brand Day</li><li>Payday · Dec 25–28 in the UK and Dec 26–29 in Saudi Arabia, the UAE, Kuwait, Oman, Qatar and Bahrain.</li></ul>
+<h2>Coupon validity dates</h2>'''+'Campaigns supplied to this guide, not a complete store calendar. Both dates are inclusive in the time zone shown. Scheduled refreshes may be delayed.<ul>'+''.join(cal)+'</ul>'
     docs['coupon-calculator']='Compare offers for an eligible subtotal in USD. Choose the offer pool, not the currency of your cart. A US offer requires a US delivery address.<label>Offer pool<select id="market"><option value="global">Global</option><option value="en-US">USA exclusive</option></select></label><label>Account<select id="buyer"><option value="returning">Returning</option><option value="new">New</option></select></label><label>Eligible subtotal (USD)<input type="number" min="0" step="0.01" value="100" id="sum"></label><output id="result" aria-live="polite"></output><p>Estimates exclude delivery charges and taxes. The highest eligible discount is selected without stacking codes. Account restrictions may still apply.</p><script src="../calculator.js" defer></script>'
     docs['about']='An independent guide to AliExpress promo codes. We publish offer thresholds, dates and examples in USD. Regional pages translate the global list. The US page adds US-only offers. We are not AliExpress and cannot access your orders.'
     docs['contact']='To report a code that no longer works, include the code, destination country and exact error message. Reports are public. Never post order numbers, addresses, account details or payment information.<p><a href="https://github.com/AliExpressCodes/aliexpress-promo-code/issues/new">Report a problem on GitHub</a></p><p>For delivery, returns or refunds, open the order in your AliExpress account. We cannot handle individual orders.</p>'

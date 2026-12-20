@@ -84,3 +84,7 @@ button.tapcode{display:inline-flex;align-items:center;justify-content:center;gap
 .reference input,.reference select{border:1px solid #99b0b8}
 .reference output{display:block;color:#155943;font-weight:bold}
 .shop-link small{display:block;margin:0 0 8px}
+.sale-poster{max-width:720px;margin:18px auto}
+.reference .sale-poster a{display:block;cursor:zoom-in;padding:0;background:transparent}
+.sale-poster img{width:100%;height:auto;display:block;border-radius:12px}
+.sale-poster figcaption{text-align:center;color:#416662;font-size:14px;margin-top:8px}
