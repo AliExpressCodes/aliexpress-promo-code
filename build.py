@@ -83,7 +83,7 @@ def render(loc,page):
             group.append(f'<article {attr}><small>{label}</small><strong>{esc(labels["discount"])} {discount}</strong>{condition}<p class="validity">{when}</p><div>{tap}</div></article>')
             table.append(f'<tr><td>{tap}</td><td>{discount}</td><td>{condition}{badge}</td></tr>')
         if group:
-            if loc=='en-US':cards.append('<h2 class="usTitle">USA exclusive codes</h2>' if scope==loc else '<h2>General promo codes</h2>')
+            if loc=='en-US':cards.append('<h2 class="usTitle">USA exclusive codes</h2>' if scope==loc else '<h2>Global promo codes</h2>')
             attrs=' id="usCards"' if scope=='en-US' else ''
             cards.append(f'<section{attrs}>'+''.join(group)+'</section>')
     announcement=esc(page['announcement'])
