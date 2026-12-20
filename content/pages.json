@@ -1,0 +1,730 @@
+{
+  "en": {
+    "title": "AliExpress promo codes — Global",
+    "description": "AliExpress promo codes — Global · USD · Check availability in your country at checkout.",
+    "note": "Global offers are listed in US dollars. Select your shipping destination to check availability. For US orders, compare the separate US offers first.",
+    "announcement": "",
+    "offers": "Offers",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Does $59 qualify for “over $59”?",
+        "answer": "No. The eligible amount must exceed $59. Check the subtotal after other discounts."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Why does IFPYJ3GC show two discounts?",
+        "answer": "New customers get $6 off from $29. Returning customers get $2 off over $29. Only the offer for your account applies."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "For example, a $150 eligible subtotal meets the over-$149 threshold. Code IFPZRTE7 would bring it to $134 before shipping and taxes."
+      }
+    ]
+  },
+  "en-GB": {
+    "title": "AliExpress promo codes — United Kingdom",
+    "description": "AliExpress promo codes — United Kingdom · USD · Check availability in your country at checkout.",
+    "note": "These are global offers in USD. If your cart shows GBP, check the eligible subtotal in USD before using the calculator. A local shipping address may affect eligibility.",
+    "announcement": "",
+    "offers": "Offers",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Does $59 qualify for “over $59”?",
+        "answer": "No. The eligible amount must exceed $59. Check the subtotal after other discounts."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Why does IFPYJ3GC show two discounts?",
+        "answer": "New customers get $6 off from $29. Returning customers get $2 off over $29. Only the offer for your account applies."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "For example, a $150 eligible subtotal meets the over-$149 threshold. Code IFPZRTE7 would bring it to $134 before shipping and taxes."
+      }
+    ]
+  },
+  "pt-BR": {
+    "title": "Cupons de desconto AliExpress — Brasil",
+    "description": "Cupons de desconto AliExpress — Brasil · USD · Confira a disponibilidade no seu país antes de pagar.",
+    "note": "As ofertas globais estão em USD. Se o carrinho mostrar valores em BRL, confira o subtotal elegível em USD. O destino pode afetar a disponibilidade.",
+    "announcement": "",
+    "offers": "Ofertas",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Bastam 59 USD para uma oferta acima de 59 USD?",
+        "answer": "Não. O valor elegível precisa superar 59 USD. Confira o subtotal após os outros descontos."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Por que IFPYJ3GC tem dois descontos?",
+        "answer": "Novos clientes economizam 6 USD a partir de 29 USD. Clientes recorrentes economizam 2 USD acima de 29 USD. Só uma oferta vale para cada conta."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Um pedido de 150 USD supera o limite de 149 USD. Com IFPZRTE7, o subtotal fica em 134 USD antes do frete e dos impostos."
+      }
+    ]
+  },
+  "fr-CA": {
+    "title": "Codes promo AliExpress — Canada · Français",
+    "description": "Codes promo AliExpress — Canada · Français · USD · Vérifiez la disponibilité dans votre pays avant de payer.",
+    "note": "Ces offres internationales sont en USD. Si le panier affiche des montants en CAD, vérifiez le sous-total admissible en USD. La destination peut modifier votre admissibilité.",
+    "announcement": "",
+    "offers": "Offres",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "59 USD suffisent-ils pour une offre de plus de 59 USD ?",
+        "answer": "Non, le montant admissible doit dépasser 59 USD. Vérifiez le sous-total après les autres remises."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Pourquoi deux remises pour IFPYJ3GC ?",
+        "answer": "Les nouveaux clients économisent 6 USD dès 29 USD, les autres 2 USD au-delà de 29 USD. Une seule offre s’applique selon le compte."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Exemple : pour 150 USD, le seuil de plus de 149 USD est franchi. Avec IFPZRTE7, le montant passe à 134 USD hors frais de port et taxes."
+      }
+    ]
+  },
+  "pl-PL": {
+    "title": "Kody rabatowe AliExpress — Polska",
+    "description": "Kody rabatowe AliExpress — Polska · USD · Przed zapłatą sprawdź dostępność w swoim kraju.",
+    "note": "Oferty globalne podano w USD. Jeśli ceny widzisz w PLN, sprawdź kwotę objętą promocją w USD. Dostępność zależy od kraju dostawy.",
+    "announcement": "",
+    "offers": "Oferty",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Czy 59 USD wystarczy przy progu powyżej 59 USD?",
+        "answer": "Nie. Wartość objęta promocją musi przekroczyć 59 USD. Sprawdź kwotę po innych rabatach."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Dlaczego IFPYJ3GC daje dwa różne rabaty?",
+        "answer": "Nowi klienci oszczędzają 6 USD od 29 USD, a powracający 2 USD powyżej 29 USD. Zależnie od konta obowiązuje jedna oferta."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Zamówienie za 150 USD przekracza próg 149 USD. Z kodem IFPZRTE7 kwota spada do 134 USD przed doliczeniem dostawy i podatków."
+      }
+    ]
+  },
+  "en-US": {
+    "title": "AliExpress promo codes — United States",
+    "description": "AliExpress promo codes — United States · USD · Check availability in your country at checkout.",
+    "note": "Use a US delivery address for the US offers. Global codes have separate eligibility rules. Check the discount at checkout.",
+    "announcement": "",
+    "offers": "Offers",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Does $59 qualify for “over $59”?",
+        "answer": "No. The eligible amount must exceed $59. Check the subtotal after other discounts."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Why does IFPYJ3GC show two discounts?",
+        "answer": "New customers get $6 off from $29. Returning customers get $2 off over $29. Only the offer for your account applies."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPEWTV9",
+            "minimum_usd": "100",
+            "discount_usd": "14",
+            "rule": "gte",
+            "customer": "any"
+          }
+        ],
+        "example": "On a $100 eligible US order, IFPEWTV9 saves $14, leaving $86 before taxes and shipping."
+      }
+    ]
+  },
+  "es-MX": {
+    "title": "Códigos de descuento de AliExpress — México",
+    "description": "Códigos de descuento de AliExpress — México · USD · Comprueba la disponibilidad en tu país antes de pagar.",
+    "note": "Las ofertas globales están en USD. Si tu carrito muestra precios en MXN, comprueba el subtotal válido en USD. El destino puede afectar la disponibilidad.",
+    "announcement": "",
+    "offers": "Ofertas",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "¿Bastan 59 USD si se exige más de 59 USD?",
+        "answer": "No. El importe válido debe superar los 59 USD. Revisa el subtotal tras aplicar otros descuentos."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "¿Por qué hay dos descuentos para IFPYJ3GC?",
+        "answer": "Los clientes nuevos ahorran 6 USD desde 29 USD y los habituales, 2 USD en pedidos superiores a 29 USD. Solo se aplica una oferta por cuenta."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Por ejemplo, 150 USD superan el mínimo de 149 USD. Con IFPZRTE7 pagarías 134 USD antes de impuestos y envío."
+      }
+    ]
+  },
+  "de-DE": {
+    "title": "AliExpress Gutscheincodes — Deutschland",
+    "description": "AliExpress Gutscheincodes — Deutschland · USD · Prüfe vor dem Bezahlen, ob der Rabatt in deinem Land gilt.",
+    "note": "Die globalen Angebote gelten in USD. Bei Preisen in EUR prüfe den anrechenbaren Warenwert in USD. Das Lieferland kann die Verfügbarkeit beeinflussen.",
+    "announcement": "",
+    "offers": "Angebote",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Reichen 59 USD bei einem Warenwert über 59 USD?",
+        "answer": "Nein. Der anrechenbare Betrag muss über 59 USD liegen. Prüfe die Zwischensumme nach anderen Rabatten."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Warum gibt es für IFPYJ3GC zwei Rabatte?",
+        "answer": "Neukunden sparen 6 USD ab 29 USD, Bestandskunden 2 USD bei über 29 USD. Je nach Konto gilt nur ein Angebot."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Beispiel für 150 USD Warenwert. Der Betrag liegt über 149 USD. Mit IFPZRTE7 bleiben 134 USD vor Versand und Steuern."
+      }
+    ]
+  },
+  "uk-UA": {
+    "title": "Промокоди AliExpress — Україна",
+    "description": "Промокоди AliExpress — Україна · USD · Перевірте, чи діє знижка у вашій країні, під час оформлення замовлення.",
+    "note": "Глобальні пропозиції вказані в USD. Якщо ціни в кошику в UAH, перевірте суму акційних товарів у USD. Доступність залежить від країни доставки.",
+    "announcement": "",
+    "offers": "Кількість пропозицій",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Чи достатньо 59 USD за умови «понад 59 USD»?",
+        "answer": "Ні. Сума акційних товарів має перевищувати 59 USD. Перевірте суму після інших знижок."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Чому для IFPYJ3GC указано дві знижки?",
+        "answer": "Нові покупці заощаджують 6 USD від 29 USD, а постійні — 2 USD за суми понад 29 USD. Діє лише одна пропозиція залежно від облікового запису."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Сума 150 USD перевищує поріг 149 USD. З кодом IFPZRTE7 залишається 134 USD без доставки й податків."
+      }
+    ]
+  },
+  "it-IT": {
+    "title": "Codici sconto AliExpress — Italia",
+    "description": "Codici sconto AliExpress — Italia · USD · Verifica la disponibilità nel tuo paese prima di pagare.",
+    "note": "Le offerte globali sono in USD. Se i prezzi sono in EUR, verifica il subtotale valido in USD. La destinazione può incidere sulla disponibilità.",
+    "announcement": "",
+    "offers": "Offerte",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Bastano 59 USD se è richiesto un importo superiore a 59 USD?",
+        "answer": "No. L’importo valido deve superare 59 USD. Controlla il subtotale dopo gli altri sconti."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Perché IFPYJ3GC offre due sconti?",
+        "answer": "I nuovi clienti risparmiano 6 USD da 29 USD, gli altri 2 USD oltre 29 USD. Si applica una sola offerta in base all’account."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Un ordine di 150 USD supera la soglia di 149 USD. Con IFPZRTE7 pagheresti 134 USD prima di spedizione e tasse."
+      }
+    ]
+  },
+  "fr-FR": {
+    "title": "Codes promo AliExpress — France",
+    "description": "Codes promo AliExpress — France · USD · Vérifiez la disponibilité dans votre pays avant de payer.",
+    "note": "Ces offres internationales sont en USD. Si le panier affiche des montants en EUR, vérifiez le sous-total admissible en USD. La destination peut modifier votre admissibilité.",
+    "announcement": "",
+    "offers": "Offres",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "59 USD suffisent-ils pour une offre de plus de 59 USD ?",
+        "answer": "Non, le montant admissible doit dépasser 59 USD. Vérifiez le sous-total après les autres remises."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Pourquoi deux remises pour IFPYJ3GC ?",
+        "answer": "Les nouveaux clients économisent 6 USD dès 29 USD, les autres 2 USD au-delà de 29 USD. Une seule offre s’applique selon le compte."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Exemple : pour 150 USD, le seuil de plus de 149 USD est franchi. Avec IFPZRTE7, le montant passe à 134 USD hors frais de port et taxes."
+      }
+    ]
+  },
+  "es-ES": {
+    "title": "Códigos de descuento de AliExpress — España",
+    "description": "Códigos de descuento de AliExpress — España · USD · Comprueba la disponibilidad en tu país antes de pagar.",
+    "note": "Las ofertas globales están en USD. Si tu carrito muestra precios en EUR, comprueba el subtotal válido en USD. El destino puede afectar la disponibilidad.",
+    "announcement": "",
+    "offers": "Ofertas",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "¿Bastan 59 USD si se exige más de 59 USD?",
+        "answer": "No. El importe válido debe superar los 59 USD. Revisa el subtotal tras aplicar otros descuentos."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "¿Por qué hay dos descuentos para IFPYJ3GC?",
+        "answer": "Los clientes nuevos ahorran 6 USD desde 29 USD y los habituales, 2 USD en pedidos superiores a 29 USD. Solo se aplica una oferta por cuenta."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "Por ejemplo, 150 USD superan el mínimo de 149 USD. Con IFPZRTE7 pagarías 134 USD antes de impuestos y envío."
+      }
+    ]
+  },
+  "en-CA": {
+    "title": "AliExpress promo codes — Canada · English",
+    "description": "AliExpress promo codes — Canada · English · USD · Check availability in your country at checkout.",
+    "note": "These are global offers in USD. If your cart shows CAD, check the eligible subtotal in USD before using the calculator. A local shipping address may affect eligibility.",
+    "announcement": "",
+    "offers": "Offers",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "Does $59 qualify for “over $59”?",
+        "answer": "No. The eligible amount must exceed $59. Check the subtotal after other discounts."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "Why does IFPYJ3GC show two discounts?",
+        "answer": "New customers get $6 off from $29. Returning customers get $2 off over $29. Only the offer for your account applies."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "For example, a $150 eligible subtotal meets the over-$149 threshold. Code IFPZRTE7 would bring it to $134 before shipping and taxes."
+      }
+    ]
+  },
+  "ar-SA": {
+    "title": "أكواد خصم علي إكسبريس — السعودية",
+    "description": "أكواد خصم علي إكسبريس — السعودية · USD · تحقق من توفر الخصم في بلدك عند الدفع.",
+    "note": "العروض العالمية بالدولار الأمريكي. إذا ظهرت الأسعار بالريال السعودي، تحقّق من قيمة المنتجات المشمولة بالدولار قبل استخدام الحاسبة. قد تختلف الأهلية حسب عنوان الشحن.",
+    "announcement": "",
+    "offers": "عدد العروض",
+    "conditional": [
+      {
+        "requires": [
+          {
+            "minimum_usd": "59",
+            "rule": "gt",
+            "campaign": "global"
+          }
+        ],
+        "question": "هل يكفي طلب بقيمة 59 دولارًا لشرط «أكثر من 59 دولارًا»؟",
+        "answer": "لا، يجب أن تتجاوز قيمة المنتجات المشمولة 59 دولارًا. راجع المبلغ بعد الخصومات الأخرى."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "6",
+            "customer": "new",
+            "rule": "gte"
+          },
+          {
+            "code": "IFPYJ3GC",
+            "minimum_usd": "29",
+            "discount_usd": "2",
+            "customer": "returning",
+            "rule": "gt"
+          }
+        ],
+        "question": "لماذا يظهر خصمان للكود IFPYJ3GC؟",
+        "answer": "يحصل العميل الجديد على خصم 6 دولارات لطلب يبدأ من 29 دولارًا، والعائد على خصم دولارين لطلب يتجاوز 29 دولارًا. ينطبق عرض واحد فقط حسب الحساب."
+      },
+      {
+        "requires": [
+          {
+            "code": "IFPZRTE7",
+            "minimum_usd": "149",
+            "discount_usd": "16",
+            "rule": "gt",
+            "customer": "any"
+          }
+        ],
+        "example": "مثال عملي لطلب قيمته 150 دولارًا. يتجاوز المبلغ 149 دولارًا، فيصبح بعد خصم 16 دولارًا بالكود IFPZRTE7 نحو 134 دولارًا قبل الشحن والضرائب."
+      }
+    ]
+  }
+}

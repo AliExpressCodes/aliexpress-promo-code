@@ -1,0 +1,63 @@
+{
+  "empty": "Nenhum cupom ativo no momento.",
+  "instructions": [
+    "Entre na conta, informe o endereço de entrega e adicione produtos ao carrinho.",
+    "Escolha uma oferta para sua conta e o valor elegível. Copie apenas o código.",
+    "Cole o código no campo de cupom ao finalizar a compra e toque em Aplicar.",
+    "Confira o desconto, o frete e o total antes de pagar."
+  ],
+  "faq": [
+    {
+      "question": "Por que o código foi recusado?",
+      "answer": "Confira as datas, o destino, os produtos e o tipo de conta. O limite de usos também pode ter sido atingido."
+    },
+    {
+      "question": "Posso combinar descontos?",
+      "answer": "Alguns descontos da loja podem ser usados com um cupom. Teste a combinação e confira o total."
+    },
+    {
+      "question": "Como rastreio meu pedido?",
+      "answer": "Em Meus pedidos, abra o pedido e consulte o rastreamento. A atualização pode demorar após o envio."
+    },
+    {
+      "question": "Escolher o país garante o desconto?",
+      "answer": "Não. As páginas traduzem as mesmas ofertas em USD. Confira o endereço e os produtos ao pagar. Mudar a moeda não basta."
+    },
+    {
+      "question": "Devo inserir todos os códigos copiados?",
+      "answer": "Teste um código por vez. Se for recusado, remova-o e tente outra oferta válida. Moedas e cupons do vendedor têm regras próprias."
+    }
+  ],
+  "order-help": [
+    {
+      "question": "Rastreamento parado e prazo de entrega vencido",
+      "answer": "Consulte o código no site da transportadora. Salve a última atualização e informe a falta de entrega pelo pedido antes do fim do prazo de reclamação."
+    },
+    {
+      "question": "Consta como entregue, mas não recebi",
+      "answer": "Confira o endereço, a caixa de correio e o ponto de retirada. Peça o comprovante à transportadora e anexe-o à reclamação se houver divergências. Não confirme o recebimento."
+    },
+    {
+      "question": "Produto errado, danificado ou incompleto",
+      "answer": "Fotografe a etiqueta, a embalagem e o conteúdo. Salve o anúncio e descreva as diferenças ao pedir devolução ou reembolso pelo pedido."
+    },
+    {
+      "question": "Como devolver com segurança?",
+      "answer": "Siga as instruções do pedido. Confira endereço, prazo e custo do frete. Guarde o comprovante e o código de rastreamento."
+    },
+    {
+      "question": "Reembolso emitido, mas sem crédito",
+      "answer": "Confira o status e a forma de pagamento original. No PayPal, abra a transação em Atividades. Se o prazo informado passou, envie a referência do reembolso ao provedor de pagamento."
+    }
+  ],
+  "labels": {
+    "customers": {
+      "new": "Novo cliente",
+      "returning": "Cliente recorrente",
+      "any": "Tipo de cliente não informado"
+    },
+    "discount": "Desconto",
+    "gte": "A partir de",
+    "gt": "Acima de"
+  }
+}

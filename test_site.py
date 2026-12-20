@@ -1,0 +1,34 @@
+import tempfile,subprocess,sys,os,shutil,re,json
+from pathlib import Path
+with tempfile.TemporaryDirectory() as d:
+    root=Path(d)/'test'
+    shutil.copytree(Path(__file__).parent,root,ignore=shutil.ignore_patterns('_site','preview.html','.git'))
+    def build(time,fail=False):
+        result=subprocess.run([sys.executable,'build.py'],cwd=root,env=dict(os.environ,TEST_TIME=time,SITE_URL='https://example.org/shop'),capture_output=True,text=True)
+        if fail:
+            assert result.returncode
+            return
+        assert not result.returncode,result.stderr
+        return {p.parent.name:p.read_text() for p in (root/'_site').rglob('index.html') if p.parent.name!='en'}
+    current='2026-12-20T12:00:00+00:00'
+    for instant,total,us in [('2026-12-03T07:59:59+00:00',0,0),('2026-12-03T08:00:00+00:00',0,7),(current,11,18),('2027-01-01T07:59:59+00:00',11,18),('2027-01-01T08:00:00+00:00',11,11),('2027-01-02T00:00:00+00:00',0,0)]:
+        pages=build(instant)
+        assert len(pages)==14
+        for loc,s in pages.items():
+            n=us if loc=='en-US' else total
+            assert s.count('<article ')==n and s.count('class="tapcode"')==2*n and '@@' not in s
+            if not n: assert 'IFP' not in s
+            assert s.count('hreflang=')==15
+            json.loads(re.search('ld[+]json">(.*?)</script>',s)[1])
+    p=root/'coupons.csv'
+    p.write_text(p.read_text().replace('IFPZRTE7','DEMOX'))
+    f=root/'content/pages.json'
+    data=json.loads(f.read_text())
+    data['en']['announcement']='Test <tag>'
+    f.write_text(json.dumps(data))
+    pages=build(current)
+    assert all('DEMOX' in s and 'IFPZRTE7' not in s for s in pages.values())
+    assert 'Test &lt;tag&gt;' in pages['_site']
+    p.write_text(p.read_text().replace('DEMOX','bad code'))
+    build(current,True)
+    print('OK')

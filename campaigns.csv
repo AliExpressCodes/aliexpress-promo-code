@@ -1,0 +1,3 @@
+campaign,scope,start,end,timezone,enabled
+global,global,2026-12-18,2027-01-01,UTC,1
+usa,en-US,2026-12-03,2026-12-31,America/Los_Angeles,1

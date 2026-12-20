@@ -1,0 +1,63 @@
+{
+  "empty": "No hay códigos activos por ahora.",
+  "instructions": [
+    "Inicia sesión, indica la dirección de entrega y añade productos al carrito.",
+    "Elige una oferta según tu cuenta y el importe válido. Copia solo el código.",
+    "Pégalo en el campo de código promocional al finalizar la compra y pulsa Aplicar.",
+    "Revisa el descuento, el envío y el total antes de pagar."
+  ],
+  "faq": [
+    {
+      "question": "¿Por qué se rechaza el código?",
+      "answer": "Comprueba las fechas, el destino, los productos y el tipo de cuenta. Puede haberse agotado el cupo de usos."
+    },
+    {
+      "question": "¿Se pueden combinar descuentos?",
+      "answer": "Algunos descuentos de la tienda se pueden combinar con un código. Prueba la combinación y revisa el total."
+    },
+    {
+      "question": "¿Cómo sigo mi pedido?",
+      "answer": "En Mis pedidos, abre el pedido y consulta el seguimiento. Los datos pueden tardar en actualizarse tras el envío."
+    },
+    {
+      "question": "¿Elegir el país garantiza el descuento?",
+      "answer": "No. Las páginas traducen las mismas ofertas en USD. Revisa la dirección de entrega y los productos al pagar. Cambiar de moneda no basta."
+    },
+    {
+      "question": "¿Debo introducir todos los códigos copiados?",
+      "answer": "Prueba un código a la vez. Si falla, quítalo y prueba otra oferta válida. Las monedas y los cupones del vendedor tienen reglas propias."
+    }
+  ],
+  "order-help": [
+    {
+      "question": "El seguimiento no avanza y pasó la fecha de entrega",
+      "answer": "Consulta el número en la web del transportista. Guarda la última actualización y reclama la falta de entrega desde el pedido antes del plazo indicado."
+    },
+    {
+      "question": "Figura como entregado pero no lo recibí",
+      "answer": "Revisa la dirección, el buzón y el punto de recogida. Pide el comprobante de entrega al transportista y adjúntalo a la reclamación si los datos no coinciden. No confirmes la recepción."
+    },
+    {
+      "question": "Producto equivocado, dañado o incompleto",
+      "answer": "Fotografía la etiqueta, el embalaje y el contenido. Guarda la descripción y detalla las diferencias al solicitar la devolución o el reembolso desde el pedido."
+    },
+    {
+      "question": "¿Cómo devuelvo el artículo de forma segura?",
+      "answer": "Sigue las instrucciones del pedido. Comprueba dirección, plazo y gastos de envío. Guarda el recibo y el número de seguimiento."
+    },
+    {
+      "question": "El reembolso no aparece en mi cuenta",
+      "answer": "Revisa el estado y el método de pago original. En PayPal, busca la operación en Actividad. Si pasó el plazo indicado, facilita la referencia del reembolso al proveedor de pago."
+    }
+  ],
+  "labels": {
+    "customers": {
+      "new": "Cliente nuevo",
+      "returning": "Cliente habitual",
+      "any": "Tipo de cliente sin especificar"
+    },
+    "discount": "Ahorra",
+    "gte": "Desde",
+    "gt": "Más de"
+  }
+}

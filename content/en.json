@@ -1,0 +1,63 @@
+{
+  "empty": "No active codes right now. Check back for new offers.",
+  "instructions": [
+    "Sign in, set your delivery address and add items to your cart.",
+    "Choose a code for your account and eligible subtotal. Copy just the code.",
+    "Paste it in the promo code field at checkout and select Apply.",
+    "Check the discount, shipping and final total before paying."
+  ],
+  "faq": [
+    {
+      "question": "Why was my code rejected?",
+      "answer": "Check the dates, shipping destination, eligible items and account type. A code may also have reached its usage limit."
+    },
+    {
+      "question": "Can I combine coupons?",
+      "answer": "Some store discounts may work with a promo code. Try the combination at checkout and check which discounts remain."
+    },
+    {
+      "question": "How do I track an order?",
+      "answer": "Open My Orders, select the order and look for tracking information. Updates may take time after dispatch."
+    },
+    {
+      "question": "Does a country page guarantee eligibility?",
+      "answer": "No. These pages translate the same USD offers. Check the delivery address and eligible items at checkout. Changing currency alone does not unlock a code."
+    },
+    {
+      "question": "Should I enter all the codes I copied?",
+      "answer": "Try one promo code at a time. If it fails, remove it and try another qualifying offer. Coins and seller coupons have separate rules."
+    }
+  ],
+  "order-help": [
+    {
+      "question": "Tracking stopped and the delivery date passed",
+      "answer": "Check the carrier’s site with the tracking number. Save the last update. Report non-delivery from the order before the claim deadline shown there."
+    },
+    {
+      "question": "Marked delivered but nothing arrived",
+      "answer": "Check the address, mailbox and pickup point. Ask the carrier for proof of delivery. If it does not match, attach it to your claim. Do not confirm receipt."
+    },
+    {
+      "question": "Wrong, damaged or incomplete item",
+      "answer": "Photograph the shipping label, packaging and contents. Save the listing, then open the order’s return or refund options and describe exactly what differs."
+    },
+    {
+      "question": "How do I return an item safely?",
+      "answer": "Follow the return instructions in the order. Check the address, deadline and postage cost before shipping. Keep the receipt and tracking number."
+    },
+    {
+      "question": "Refund issued but money missing",
+      "answer": "Check the refund status and original payment method. For PayPal, open Activity and select the transaction. If the stated processing time has passed, give the refund reference to your payment provider."
+    }
+  ],
+  "labels": {
+    "customers": {
+      "new": "New customer",
+      "returning": "Returning customer",
+      "any": "Customer type unspecified"
+    },
+    "discount": "Save",
+    "gte": "From",
+    "gt": "Over"
+  }
+}

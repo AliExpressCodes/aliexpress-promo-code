@@ -1,0 +1,63 @@
+{
+  "empty": "Zurzeit sind keine Codes aktiv.",
+  "instructions": [
+    "Melde dich an, gib deine Lieferadresse ein und lege Artikel in den Warenkorb.",
+    "Wähle das Angebot für dein Konto und den anrechenbaren Warenwert. Kopiere nur den Code.",
+    "Füge ihn an der Kasse ins Gutscheinfeld ein und bestätige die Eingabe.",
+    "Prüfe Rabatt, Versandkosten und Gesamtbetrag vor dem Bezahlen."
+  ],
+  "faq": [
+    {
+      "question": "Warum wird der Code abgelehnt?",
+      "answer": "Prüfe Zeitraum, Lieferland, Artikel und Kontotyp. Auch das Einlöselimit kann erreicht sein."
+    },
+    {
+      "question": "Kann ich Rabatte kombinieren?",
+      "answer": "Manche Händlerrabatte gelten zusammen mit einem Code. Teste die Kombination und prüfe den Endbetrag."
+    },
+    {
+      "question": "Wie verfolge ich meine Bestellung?",
+      "answer": "Öffne unter Meine Bestellungen die Bestellung und rufe die Sendungsverfolgung auf. Nach dem Versand kann die Aktualisierung etwas dauern."
+    },
+    {
+      "question": "Garantiert die Länderauswahl den Rabatt?",
+      "answer": "Nein. Alle Seiten zeigen dieselben USD-Angebote in Übersetzung. Prüfe Lieferadresse und Artikel an der Kasse. Ein Währungswechsel allein reicht nicht."
+    },
+    {
+      "question": "Soll ich alle kopierten Codes eingeben?",
+      "answer": "Teste jeweils nur einen Code. Entferne abgelehnte Codes und versuche ein anderes passendes Angebot. Für Münzen und Händlergutscheine gelten eigene Regeln."
+    }
+  ],
+  "order-help": [
+    {
+      "question": "Sendungsstatus unverändert und Liefertermin überschritten",
+      "answer": "Prüfe die Nummer beim Paketdienst. Sichere den letzten Status und melde die fehlende Lieferung in der Bestellung vor Ablauf der angezeigten Frist."
+    },
+    {
+      "question": "Als zugestellt markiert, aber nicht erhalten",
+      "answer": "Prüfe Adresse, Briefkasten und Abholstelle. Fordere einen Zustellnachweis an und füge ihn bei Abweichungen der Reklamation bei. Bestätige den Erhalt nicht."
+    },
+    {
+      "question": "Ware falsch, beschädigt oder unvollständig",
+      "answer": "Fotografiere Versandetikett, Verpackung und Inhalt. Speichere die Produktbeschreibung und erläutere die Unterschiede im Rückgabe- oder Erstattungsantrag."
+    },
+    {
+      "question": "Wie sende ich die Ware sicher zurück?",
+      "answer": "Folge den Anweisungen in der Bestellung. Prüfe Adresse, Frist und Versandkosten. Bewahre Beleg und Sendungsnummer auf."
+    },
+    {
+      "question": "Erstattung veranlasst, Geld fehlt",
+      "answer": "Prüfe Status und ursprüngliches Zahlungsmittel. Öffne bei PayPal die Transaktion unter Aktivitäten. Gib nach Ablauf der angegebenen Frist die Erstattungsreferenz an den Zahlungsdienst weiter."
+    }
+  ],
+  "labels": {
+    "customers": {
+      "new": "Neukunde",
+      "returning": "Bestandskunde",
+      "any": "Kundentyp nicht angegeben"
+    },
+    "discount": "Rabatt",
+    "gte": "Ab",
+    "gt": "Über"
+  }
+}

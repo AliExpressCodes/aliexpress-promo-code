@@ -1,0 +1,63 @@
+{
+  "empty": "Aucun code actif pour le moment.",
+  "instructions": [
+    "Connectez-vous, indiquez votre adresse de livraison et remplissez votre panier.",
+    "Choisissez une offre selon votre compte et le montant admissible. Copiez uniquement le code.",
+    "Collez-le dans le champ du code promo au moment du paiement et validez.",
+    "Vérifiez la remise, les frais de livraison et le total avant de payer."
+  ],
+  "faq": [
+    {
+      "question": "Pourquoi mon code est-il refusé ?",
+      "answer": "Vérifiez les dates, la destination, les articles et le type de compte. La limite d’utilisation peut aussi être atteinte."
+    },
+    {
+      "question": "Peut-on cumuler les réductions ?",
+      "answer": "Certaines remises du vendeur peuvent se cumuler avec un code. Essayez au moment du paiement et vérifiez les remises retenues."
+    },
+    {
+      "question": "Comment suivre ma commande ?",
+      "answer": "Dans Mes commandes, sélectionnez la commande et consultez le suivi. Les mises à jour peuvent prendre du temps après l’envoi."
+    },
+    {
+      "question": "Le choix du pays garantit-il la remise ?",
+      "answer": "Non. Les pages traduisent les mêmes offres en USD. Vérifiez l’adresse de livraison et les articles au paiement. Changer de devise ne suffit pas."
+    },
+    {
+      "question": "Dois-je saisir tous les codes copiés ?",
+      "answer": "Essayez un seul code à la fois. En cas de refus, retirez-le et testez une autre offre admissible. Les pièces et les coupons du vendeur ont leurs propres règles."
+    }
+  ],
+  "order-help": [
+    {
+      "question": "Le suivi est bloqué et la date de livraison est dépassée",
+      "answer": "Vérifiez le numéro sur le site du transporteur. Conservez la dernière mise à jour et signalez la non-livraison depuis la commande avant la date limite indiquée."
+    },
+    {
+      "question": "Le colis est indiqué livré mais reste introuvable",
+      "answer": "Vérifiez l’adresse, la boîte aux lettres et le point relais. Demandez une preuve de livraison au transporteur. En cas d’écart, joignez-la à votre réclamation. Ne confirmez pas la réception."
+    },
+    {
+      "question": "Article incorrect, endommagé ou incomplet",
+      "answer": "Photographiez l’étiquette, l’emballage et le contenu. Enregistrez la fiche produit et précisez les différences dans la demande de retour ou de remboursement."
+    },
+    {
+      "question": "Comment retourner un article en sécurité ?",
+      "answer": "Suivez les instructions de la commande. Vérifiez l’adresse, le délai et les frais avant l’envoi. Gardez le reçu et le numéro de suivi."
+    },
+    {
+      "question": "Remboursement émis mais non reçu",
+      "answer": "Vérifiez le statut et le moyen de paiement initial. Sur PayPal, ouvrez la transaction dans Activité. Une fois le délai annoncé dépassé, communiquez la référence du remboursement au prestataire de paiement."
+    }
+  ],
+  "labels": {
+    "customers": {
+      "new": "Nouveau client",
+      "returning": "Client existant",
+      "any": "Type de client non précisé"
+    },
+    "discount": "Économisez",
+    "gte": "À partir de",
+    "gt": "Plus de"
+  }
+}

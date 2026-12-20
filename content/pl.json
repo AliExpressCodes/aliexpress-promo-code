@@ -1,0 +1,63 @@
+{
+  "empty": "Obecnie brak aktywnych kodów.",
+  "instructions": [
+    "Zaloguj się, podaj adres dostawy i dodaj produkty do koszyka.",
+    "Wybierz ofertę dla swojego konta i wartości produktów objętych promocją. Skopiuj sam kod.",
+    "Wklej go w polu kodu promocyjnego przy finalizacji zamówienia i zatwierdź.",
+    "Przed płatnością sprawdź rabat, koszt dostawy i łączną kwotę."
+  ],
+  "faq": [
+    {
+      "question": "Dlaczego kod nie działa?",
+      "answer": "Sprawdź daty, kraj dostawy, produkty i typ konta. Możliwe też, że wyczerpano limit użyć."
+    },
+    {
+      "question": "Czy mogę łączyć rabaty?",
+      "answer": "Niektóre zniżki sklepu można łączyć z kodem. Wypróbuj połączenie i sprawdź końcową kwotę."
+    },
+    {
+      "question": "Jak śledzić zamówienie?",
+      "answer": "W sekcji Moje zamówienia otwórz zamówienie i sprawdź śledzenie przesyłki. Po wysyłce aktualizacja może potrwać."
+    },
+    {
+      "question": "Czy wybór kraju gwarantuje rabat?",
+      "answer": "Nie. Strony zawierają tłumaczenia tych samych ofert w USD. Sprawdź adres dostawy i produkty przy płatności. Sama zmiana waluty nie wystarczy."
+    },
+    {
+      "question": "Czy wpisać wszystkie skopiowane kody?",
+      "answer": "Wypróbuj jeden kod naraz. Jeśli nie działa, usuń go i sprawdź inną pasującą ofertę. Monety i kupony sprzedawcy mają osobne zasady."
+    }
+  ],
+  "order-help": [
+    {
+      "question": "Śledzenie stoi w miejscu, termin dostawy minął",
+      "answer": "Sprawdź numer na stronie przewoźnika. Zapisz ostatni status i zgłoś brak dostawy w szczegółach zamówienia przed upływem wskazanego terminu."
+    },
+    {
+      "question": "Przesyłka oznaczona jako doręczona nie dotarła",
+      "answer": "Sprawdź adres, skrzynkę i punkt odbioru. Poproś przewoźnika o dowód doręczenia. W razie rozbieżności dołącz go do reklamacji. Nie potwierdzaj odbioru."
+    },
+    {
+      "question": "Towar błędny, uszkodzony lub niekompletny",
+      "answer": "Zrób zdjęcia etykiety, opakowania i zawartości. Zapisz ofertę i opisz różnice we wniosku o zwrot produktu lub pieniędzy."
+    },
+    {
+      "question": "Jak bezpiecznie odesłać produkt?",
+      "answer": "Postępuj zgodnie z instrukcjami w zamówieniu. Sprawdź adres, termin i koszt wysyłki. Zachowaj potwierdzenie i numer przesyłki."
+    },
+    {
+      "question": "Zwrot zlecony, ale pieniędzy nie ma",
+      "answer": "Sprawdź status i pierwotną metodę płatności. W PayPal otwórz transakcję w sekcji Aktywność. Po upływie podanego terminu przekaż operatorowi płatności numer referencyjny zwrotu."
+    }
+  ],
+  "labels": {
+    "customers": {
+      "new": "Nowy klient",
+      "returning": "Powracający klient",
+      "any": "Nie określono typu klienta"
+    },
+    "discount": "Rabat",
+    "gte": "Od",
+    "gt": "Powyżej"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "empty": "Nessun codice attivo al momento.",
+  "instructions": [
+    "Accedi, indica l’indirizzo di consegna e aggiungi gli articoli al carrello.",
+    "Scegli l’offerta adatta al tuo account e all’importo valido. Copia solo il codice.",
+    "Incollalo nel campo del codice promozionale al momento del pagamento e conferma.",
+    "Controlla sconto, spedizione e totale prima di pagare."
+  ],
+  "faq": [
+    {
+      "question": "Perché il codice viene rifiutato?",
+      "answer": "Verifica date, destinazione, prodotti e tipo di account. Il limite di utilizzi potrebbe essere stato raggiunto."
+    },
+    {
+      "question": "Posso combinare gli sconti?",
+      "answer": "Alcuni sconti del negozio sono cumulabili con un codice. Prova e controlla quali sconti restano attivi."
+    },
+    {
+      "question": "Come posso seguire l’ordine?",
+      "answer": "Apri I miei ordini, scegli l’ordine e consulta il tracciamento. Gli aggiornamenti possono richiedere tempo dopo la spedizione."
+    },
+    {
+      "question": "La scelta del paese garantisce lo sconto?",
+      "answer": "No. Le pagine traducono le stesse offerte in USD. Verifica indirizzo e articoli al pagamento. Cambiare valuta non basta."
+    },
+    {
+      "question": "Devo inserire tutti i codici copiati?",
+      "answer": "Prova un codice alla volta. Se viene rifiutato, rimuovilo e prova un’altra offerta valida. Monete e buoni del venditore hanno regole proprie."
+    }
+  ],
+  "order-help": [
+    {
+      "question": "Tracciamento fermo e data di consegna superata",
+      "answer": "Controlla il codice sul sito del corriere. Salva l’ultimo aggiornamento e segnala la mancata consegna dall’ordine entro il termine indicato."
+    },
+    {
+      "question": "Il pacco risulta consegnato ma non è arrivato",
+      "answer": "Controlla indirizzo, cassetta postale e punto di ritiro. Chiedi la prova di consegna al corriere e allegala al reclamo se i dati non coincidono. Non confermare la ricezione."
+    },
+    {
+      "question": "Prodotto errato, danneggiato o incompleto",
+      "answer": "Fotografa etichetta, imballaggio e contenuto. Salva la descrizione e indica le differenze nella richiesta di reso o rimborso dall’ordine."
+    },
+    {
+      "question": "Come effettuare un reso sicuro?",
+      "answer": "Segui le istruzioni dell’ordine. Verifica indirizzo, scadenza e costi di spedizione. Conserva ricevuta e codice di tracciamento."
+    },
+    {
+      "question": "Rimborso emesso ma non ricevuto",
+      "answer": "Controlla lo stato e il metodo di pagamento originale. Su PayPal cerca la transazione nella Cronologia. Superato il termine indicato, comunica il riferimento del rimborso al gestore del pagamento."
+    }
+  ],
+  "labels": {
+    "customers": {
+      "new": "Nuovo cliente",
+      "returning": "Cliente abituale",
+      "any": "Tipo di cliente non specificato"
+    },
+    "discount": "Sconto",
+    "gte": "Da",
+    "gt": "Oltre"
+  }
+}
