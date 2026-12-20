@@ -7,7 +7,7 @@ from html import escape as e, unescape
 import json, os, re, subprocess, hashlib
 
 trust={line.split('|')[0]:line.split('|')[1:] for line in Path('content/trust.txt').read_text().splitlines()}
-titles={'new-user':'New customer codes','existing-user':'Returning customer codes','usa-coupons':'US savings guide','coupon-not-working':'Code troubleshooting','sale-calendar':'Sale calendar','coupon-calculator':'Coupon calculator','about':'About us','contact':'Contact','review-policy':'Review policy','affiliate-disclosure':'Affiliate disclosure'}
+titles={'new-user':'New customer codes','existing-user':'Returning customer codes','usa-coupons':'US savings guide','coupon-not-working':'Code troubleshooting','sale-calendar':'Sale calendar','coupon-calculator':'Coupon calculator','about':'About us','contact':'Contact','review-policy':'Review policy'}
 def updated():
     stamp=subprocess.run(['git','log','-1','--format=%ct','--','content','templates','coupons.csv','campaigns.csv','build.py','discovery.py'],capture_output=True,text=True).stdout.strip()
     if stamp:return datetime.fromtimestamp(int(stamp),timezone.utc).date().isoformat()
@@ -43,9 +43,9 @@ def guides(base):
 
 def enhance(body,loc,items,base,labels):
     lang=loc[:2]
-    disclosure,note,stamp,order,save,after,question,links=trust[lang]
-    info=f'<p class="trust">{disclosure}<br>{note} · {stamp} <time datetime="{modified}">{modified}</time></p>'
-    body=body.replace('@@announcement@@',info+'@@announcement@@').replace('<p class="shop-link">',f'<p class="shop-link"><small>{disclosure}</small>')
+    note,stamp,order,save,after,question,links=trust[lang]
+    info=f'<p class="trust">{note} · {stamp} <time datetime="{modified}">{modified}</time></p>'
+    body=body.replace('@@announcement@@',info+'@@announcement@@')
     blocks=[]
     for scope in (loc,'global'):
         pool=[r for r in items if r['scope']==scope]
@@ -121,7 +121,6 @@ def write_guides(out,base,items,campaigns,now):
     docs['about']='An independent guide to AliExpress promo codes. We publish offer thresholds, dates and examples in USD. Regional pages translate the global list. The US page adds US-only offers. We are not AliExpress and cannot access your orders.'
     docs['contact']='To report a code that no longer works, include the code, destination country and exact error message. Reports are public. Never post order numbers, addresses, account details or payment information.<p><a href="https://github.com/AliExpressCodes/aliexpress-promo-code/issues/new">Report a problem on GitHub</a></p><p>For delivery, returns or refunds, open the order in your AliExpress account. We cannot handle individual orders.</p>'
     docs['review-policy']='The publisher supplies campaign terms. The build checks dates, duplicate entries, discount amounts and minimums. A date check is not a checkout test.<h2>What the data means</h2><p>Global is a list label, not worldwide eligibility. “Any” means no specific buyer type was supplied. A null verification date means no checkout check is recorded. The update date refers to an editorial change, not a successful purchase.</p><h2>Corrections</h2><p>Use the contact page to report restrictions. An editor can correct the threshold or disable an offer. Scheduled builds remove expired codes from listings, the calculator and the feed.</p>'
-    docs['affiliate-disclosure']='We may earn a commission when you buy through an AliExpress shopping link. The image and shopping button on the coupon pages use an affiliate link. Check the final price and seller terms on AliExpress before you pay.'
     for key,body in docs.items():
         path=out/key
         path.mkdir(exist_ok=True)
