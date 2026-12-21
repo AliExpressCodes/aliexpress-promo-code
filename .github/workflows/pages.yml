@@ -29,6 +29,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - run: node --check app.js && node --check calculator.js
+      - name: Test IndexNow offline
+        run: python3 test_indexnow.py
       - name: Compare published pages
         id: compare
         continue-on-error: true
@@ -41,8 +43,12 @@ jobs:
       - uses: actions/deploy-pages@v4
         id: publish
       - name: Notify IndexNow
-        if: steps.compare.outcome == 'success'
-        continue-on-error: true
+        if: success() && steps.compare.outcome == 'success'
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: python3 indexnow.py send
+      - name: Report unavailable IndexNow comparison
+        if: success() && steps.compare.outcome != 'success'
+        run: |
+          echo "::error::Pages published, but the previous version list was unavailable. No notification sent."
+          exit 1
