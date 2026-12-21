@@ -37,3 +37,7 @@ python3 -m http.server 8000 --directory _site
 - صفحات الأدلة الإنجليزية في discovery.py، وترجمات إفصاح العمولة ومصدر البيانات في content/trust.txt. يُستمد تاريخ التحديث التحريري من سجل Git للملفات المؤثرة في المحتوى.
 - يقارن GitHub Actions ملف versions.json بالنسخة السابقة ثم يتحقق بعد النشر من مطابقة الملف ومفتاح المسار. إذا لم يتغير أي عنوان فلن يرسل طلبًا. تظهر نتيجة الإرسال والعناوين في ملخص التشغيل. يشير الرمز 200 إلى قبول الطلب والتحقق من المفتاح، ويعني 202 أن التحقق ما زال معلقًا.
 - يستخدم GSC Wizard مفتاح جذر النطاق للإرسال اليدوي. يظل مفتاح المسار مخصصًا للإرسال التلقائي. يمكن اختبار المقارنة والإرسال محليًا باستخدام `python3 test_indexnow.py` دون الاتصال بالمحركات.
+
+## API & MCP
+
+[API v1](https://aliexpresscodes.github.io/aliexpress-promo-code/api/v1/coupons.json) · [MCP and checkout reports](service/README.md)

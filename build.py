@@ -90,7 +90,7 @@ def render(loc,page):
             tap=button.replace('@@code@@',o['code'])
             extra='data-exclusive ' if separate else ''
             attr=extra+f'data-start="{c["start"]}" data-end="{c["end"]}" data-min="{minimum}" data-off="{saving}" data-rule="{rule}" data-group="{buyer if buyer!="any" else ""}"'
-            group.append(f'<article {attr}><small>{label}</small><strong>{esc(labels["discount"])} {discount}</strong>{condition}<p class="validity">{when}</p><div>{tap}</div></article>')
+            group.append(f'<article {attr}><small>{label}</small><strong>{esc(labels["discount"])} {discount}</strong>{condition}<p class="validity">{when}</p><div>{tap}</div><div data-report="{o["campaign"]}:{o["code"]}:{buyer}"></div></article>')
             if not separate:table.append(f'<tr><td>{tap}</td><td>{discount}</td><td>{condition}{badge}</td></tr>')
         if group:
             if loc=='en' and scope=='en-US':
@@ -143,7 +143,8 @@ for loc,p in pages.items():
     folder.mkdir(exist_ok=True)
     prefix='' if loc=='en' else '../'
     body=render(loc,p)
-    content=head(loc,p,body)+f'<link rel="stylesheet" href="{prefix}style.css"></head><body>'+body+f'<script src="{prefix}app.js"></script></body></html>'
+    body=body.replace('</main>', '<div class="coupon-tools" dir="ltr"><a href="https://aliexpresscodes.github.io/aliexpress-promo-code/api/v1/coupons.json">API · JSON</a><a href="https://github.com/AliExpressCodes/aliexpress-promo-code/tree/main/service">MCP · Documentation</a></div></main>',1)
+    content=head(loc,p,body)+f'<link rel="stylesheet" href="{prefix}style.css"><link rel="stylesheet" href="https://aliexpresscodes.github.io/aliexpress-promo-code/coupon-reports.css"></head><body>'+body+f'<script src="{prefix}app.js"></script><script defer src="https://aliexpresscodes.github.io/aliexpress-promo-code/coupon-reports.js" data-site="guide" data-repository="AliExpressCodes/aliexpress-promo-code" data-service=""></script></body></html>'
     (folder/'index.html').write_text(content)
 (out/'en').mkdir(exist_ok=True)
 (out/'en/index.html').write_text('<!doctype html><meta http-equiv="refresh" content="0;url=../"><a href="../">Global</a>')

@@ -7,6 +7,7 @@ on:
     - cron: '12 0,8,12,20 * * *'
 permissions:
   contents: read
+  issues: read
   pages: write
   id-token: write
 concurrency:
@@ -28,6 +29,17 @@ jobs:
       - run: python3 build.py
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the API, MCP tools and community reports
+        run: |
+          node --check service/widget.js
+          node --test service/*.test.mjs
+      - name: Publish versioned feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node service/publish.mjs
       - run: node --check app.js && node --check calculator.js
       - name: Test IndexNow offline
         run: python3 test_indexnow.py
@@ -52,3 +64,9 @@ jobs:
         run: |
           echo "::error::Pages published, but the previous version list was unavailable. No notification sent."
           exit 1
+      - name: Verify public API and MCP definitions
+        run: |
+          for file in api/v1/coupons.json api/v1/mcp.json coupon-reports.js coupon-reports.css; do
+            curl -fsSL --retry 4 --retry-all-errors "https://aliexpresscodes.github.io/aliexpress-promo-code/${file}?run=$GITHUB_RUN_ID" -o "/tmp/${file##*/}"
+          done
+          node -e "const a=require('/tmp/coupons.json'),m=require('/tmp/mcp.json');if (m.tools.length!==5||a.offers.length!==a.count||a.site!=='guide') throw Error('Invalid public API');console.log(a.count,'offer terms and',m.tools.length,'tools')"
