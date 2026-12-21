@@ -73,9 +73,25 @@ async function counts(db,items){
 }
 async function catalogue(site,env){
   requireInput(own(roots,site),'Unknown site')
-  const response=await (env.loadFeed||fetch)(roots[site]+'coupons.json',{redirect:'error',signal:AbortSignal.timeout(10000),cf:{cacheTtl:60}})
-  if(!response.ok)throw Error('Feed unavailable')
-  return normalize(await response.json(),site)
+  if(env.loadFeed)return normalize(await (await env.loadFeed(roots[site]+'coupons.json')).json(),site)
+  const base=roots[site]
+  // Prefer the versioned data including evidence. Allow the original format during rollouts.
+  for(const path of ['api/v1/coupons.json','coupons.json']){
+    try{
+      const response=await fetch(base+path,{headers:{Accept:'application/json','User-Agent':'AliExpressCodes-Reader/1.0'}})
+      if(!response.ok)throw Error('status '+response.status)
+      const feed=await response.json()
+      if(path==='coupons.json')return normalize(feed,site)
+      if(feed.site!==site||feed.source!==base||!Array.isArray(feed.offers))throw Error('Unexpected source')
+      const date=new Date()
+      return feed.offers.filter(o=>{
+        const today=localDay(date,o.time_zone)
+        return o.start<=today && today<=o.end && o.source_url.startsWith(base) &&
+          o.currency==='USD' && o.publisher_check?.result!=='rejected'
+      })
+    }catch(e){console.error('Coupon feed',site,path,String(e.message).slice(0,160))}
+  }
+  throw Error('Both data sources are unavailable')
 }
 function validateQuery(args){
   requireInput(args&&typeof args==='object'&&!Array.isArray(args)&&Object.keys(args).every(k=>own(properties,k)),'Invalid query fields')
@@ -96,7 +112,10 @@ export async function lookup(args,env={},mode='list'){
   items.sort((a,b)=>b.discount-a.discount||a.minimum-b.minimum||a.id.localeCompare(b.id))
   if(mode==='best') items.splice(1)
   if(amount!==undefined)for(const o of items)o.estimated_subtotal=(cents(amount)-cents(o.discount))/100
-  await counts(env.DB,items)
+  if(env.DB){
+    try{await counts(env.DB,items.filter(o=>!o.community))}
+    catch(e){console.error('Community lookup failed',String(e.message).slice(0,120))}
+  }
   return {site,source:roots[site],currency:'USD',count:items.length,offers:items,
     note:'Publisher terms, inclusive dates. Global availability varies. Community reports are unverified. Confirm the discount at checkout.'}
 }
@@ -127,7 +146,7 @@ export async function rpc(message,env){
       const query=tool.name==='get_new_customer_codes'?{...args,customer:'new'}:args
       const data=await lookup(query,env,['get_best_coupon','calculate_savings'].includes(tool.name)?'best':'list')
       result={content:[{type:'text',text:JSON.stringify(data)}],structuredContent:data}
-    }catch(e){result={isError:true,content:[{type:'text',text:e instanceof Invalid?e.message:'Coupon source temporarily unavailable'}]}}
+    }catch(e){if(!(e instanceof Invalid))console.error('Tool source error',String(e.message).slice(0,140));result={isError:true,content:[{type:'text',text:e instanceof Invalid?e.message:'Coupon source temporarily unavailable'}]}}
   }else return error(-32601,'Method not found')
   return {jsonrpc:'2.0',id,result}
 }
@@ -163,7 +182,7 @@ const documentation=`<!doctype html><html lang="en"><meta charset="utf-8">
 <pre>{"jsonrpc":"2.0","id":1,"method":"tools/list"}</pre>
 <p>${tools.map(t=>'<code>'+t.name+'</code>').join(' · ')}</p>
 <h2>How to read the data</h2><p>Dates are inclusive in the specified time zone. A strict minimum excludes the amount shown. A missing result can mean the campaign ended or the order does not qualify.</p>
-<p>“Worked” and “Didn’t work” are unverified visitor reports. One browser can update its report for each set of terms. The percentage is the share of positive reports, not an acceptance guarantee. Without reports it is null. No purchase data is requested. Only AliExpress can confirm a discount at checkout.</p>
+<p>“Worked” and “Didn’t work” are unverified visitor reports. The guides count one current report per GitHub account for each set of terms. Reports on GitHub are public. The percentage is the share of positive reports, not an acceptance guarantee. Without reports it is null. No purchase data is requested. Only AliExpress can confirm a discount at checkout.</p>
 <footer>Independent coupon data · USD</footer></main></html>`
 
 export default {async fetch(request,env){

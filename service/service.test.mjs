@@ -62,3 +62,18 @@ test('table feed preserves strict thresholds and matches the guide identity',()=
    subtotal_operator:'>',start_date_inclusive:o.valid_from,end_date_inclusive:o.valid_until,time_zone:'UTC',currency:'USD',source_url:roots.tables}]},'tables')[0]
  assert.equal(table.id,normalize({offers:[o]},'guide')[0].id)
 })
+test('public v1 reports and fallback to legacy data',async t=>{
+ const offers=normalize({offers:rows},'guide')
+ offers[0].community={worked:1,total:1}
+ offers[1].end='2021-01-01'
+ const mock=t.mock.method(globalThis,'fetch',async url=>{
+   assert.equal(url,roots.guide+'api/v1/coupons.json')
+   return Response.json({site:'guide',source:roots.guide,offers})
+ })
+ const data=await lookup({country:'FR'})
+ assert.equal(data.count,1)
+ assert.equal(data.offers[0].community.total,1)
+ t.mock.method(console,'error',()=>{})
+ mock.mock.mockImplementation(async url=>url.endsWith('/api/v1/coupons.json')?new Response(null,{status:404}):Response.json({offers:rows}))
+ assert.equal((await lookup({country:'FR'})).count,2)
+})
