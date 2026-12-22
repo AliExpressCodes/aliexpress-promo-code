@@ -17,8 +17,23 @@ Tools: get_country_coupons, get_best_coupon, calculate_savings, get_new_customer
 
 ## Checkout reports
 
-No reports are seeded. Published offers are supplied by the publisher. Blank checkout dates mean no documented test. Follow the report link and submit the prefilled issue without private or order information. Public GitHub reports expose the account on GitHub. The summary publishes only counts, a percentage of positive reports and the last reported success. The next Pages build counts the latest report per account per exact offer. Lock spam reports or close them as not planned to exclude them. A null percentage means no reports, not 0%. The Actions token only reads issues.
+No reports are seeded. Published offers are supplied by the publisher. Blank checkout dates mean no documented test. Follow the report link and submit the prefilled issue without private or order information. Public GitHub reports expose the account on GitHub. The summary publishes only counts, a percentage of positive reports and the last reported success. Only reviewed submissions count. Add the issue number as a string key in approved-reports.json and its entire original title as the value. Commit this file through the repository. An edited title stops matching. The next Pages build counts only the latest matching report per account per offer. Remove the entry to revoke approval. Lock spam reports or close them as not planned to exclude them. A null percentage means no reports, not 0%. The Actions token only reads issues.
 
 For a real editor test, use the offer's report_id in checkout-checks.json. Map that ID to an object with checked_at (ISO timestamp), result (accepted or rejected) and evidence_url (public HTTPS evidence without private details). Dates outside the window fail the build. Do not claim a purchase from a visitor report. Check customer rules, destination, time zone and terms after changing campaigns. Disable rejected or withdrawn offers promptly.
 
-After building the site run `node service/publish.mjs` and `node --test service/*.test.mjs`. The worker source and database migration are included for compatible hosting. The read-only local server never accepts visitor reports.
+After building the site run `node service/publish.mjs` and `node --test service/*.test.mjs`. The worker source and database migrations are included for compatible hosting. The read-only local server never accepts visitor reports.
+
+
+## Public read access
+
+The shared host is https://aliexpresscodes-api.dressycob256.chatgpt.site. Use GET /api/best or /api/coupons with the site parameter. POST /api/mcp accepts read-only JSON-RPC tools. The managed /mcp connection can require authentication. Neither route accepts votes or coupon edits. The public host does not have a GitHub write token.
+
+The service limits API and MCP calls to 60 per minute per network address (a shared counter when unavailable), with a combined limit of 600. Wait for Retry-After on HTTP 429. Minute-specific hashes and counters are cleared on the next active minute. Static Pages files have separate platform limits. For the local loopback server these counters live in memory.
+
+Example review file format, using a fictitious issue number and offer ID:
+
+```json
+{"42":"[coupon] worked 000000000000000000000000"}
+```
+
+Review positive and negative reports by the same criteria. Never copy personal details or issue bodies. A visitor report does not constitute checkout evidence.

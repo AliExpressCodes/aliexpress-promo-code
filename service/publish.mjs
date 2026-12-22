@@ -22,21 +22,31 @@ for(const o of offers){
  o.publisher_check={result:check.result,checked_at:t.toISOString(),evidence_url:check.evidence_url}
  if(check.result==='accepted')o.checkout_verified_at=t.toISOString()
 }
+// Fetch only reviewed IDs for current offers. Incoming issue volume cannot expand the build's API workload.
+const approved=JSON.parse(readFileSync('service/approved-reports.json','utf8'))
+const active=new Set(offers.map(o=>o.report_id))
+const numbers=[]
+for(const [id,title] of Object.entries(approved)){
+ const match=typeof title==='string'&&/^\[coupon\] (worked|failed) ([a-f0-9]{24})$/.exec(title)
+ if(!/^[1-9]\d*$/.test(id)||!match)throw Error('Invalid review record')
+ if(active.has(match[2]))numbers.push(id)
+}
 async function issueReports(){
  const issues=[]
- for(let page=1;page<=100;page++){
-   const res=await fetch('https://api.github.com/repos/'+repository+'/issues?state=all&sort=created&direction=desc&per_page=100&page='+page,{
-      headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+process.env.GH_TOKEN},redirect:'error',signal:AbortSignal.timeout(12000)})
+ for(const id of numbers){
+   const res=await fetch('https://api.github.com/repos/'+repository+'/issues/'+id,{
+     headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+process.env.GH_TOKEN},redirect:'error',signal:AbortSignal.timeout(10000)})
+   if(res.status===404||res.status===410)continue
    if(!res.ok)throw Error('GitHub HTTP '+res.status)
-   const rows=await res.json()
-   issues.push(...rows)
-   if(rows.length<100)return issues
+   const issue=await res.json()
+   if(String(issue.number)===id)issues.push(issue)
  }
- throw Error('Too many issues for this snapshot')
+ return issues
 }
 let reports=null
-if(!publicService && process.env.GITHUB_ACTIONS==='true' && process.env.GH_TOKEN){
- try{reports=aggregate(offers,await issueReports())}
+if(!numbers.length)reports=aggregate(offers,[],approved)
+else if(process.env.GITHUB_ACTIONS==='true' && process.env.GH_TOKEN){
+ try{reports=aggregate(offers,await issueReports(),approved)}
  catch(e){console.warn('::warning::Reports unavailable. '+e.message)}
 }
 for(const o of offers)o.community=reports?.get(o.report_id)??null

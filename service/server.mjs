@@ -6,7 +6,7 @@ import { once } from 'node:events'
 import worker, {rpc,roots} from './worker/index.js'
 import {site} from './config.mjs'
 
-const env={}
+const env={local:true}
 if (process.argv.includes('--local')) {
   env.loadFeed=async url=>{
     if (url!==roots[site]+'coupons.json') throw Error('Build the selected site first.')
@@ -30,6 +30,7 @@ if(process.argv.includes('--http')){
      let body
      if(req.method==='POST'){
        let text=''
+       req.setEncoding("utf8")
        for await(const b of req){text+=b;if(text.length>65536){res.writeHead(413).end();return}}
        try{body=JSON.stringify(defaults(JSON.parse(text)))}catch{body=text}
      }

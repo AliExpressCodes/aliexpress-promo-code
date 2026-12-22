@@ -1,8 +1,9 @@
 // Only explicitly submitted public reports count. Never publish issue text or usernames.
-export function aggregate(offers,issues){
+export function aggregate(offers,issues,approved={}){
  const buckets=new Map(offers.map(o=>[o.report_id,new Map()]))
  for(const issue of issues){
    if(issue.pull_request||issue.user?.type!=='User'||!issue.user.id||issue.locked||issue.state_reason==='not_planned')continue
+   if(!Number.isSafeInteger(issue.number)||!Object.hasOwn(approved,issue.number)||approved[issue.number]!==issue.title)continue
    const match=/^\[coupon\] (worked|failed) ([a-f0-9]{24})$/.exec(issue.title)
    if(!match||!buckets.has(match[2]))continue
    const voters=buckets.get(match[2]),last=voters.get(issue.user.id)

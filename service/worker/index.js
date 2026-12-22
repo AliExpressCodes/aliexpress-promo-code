@@ -54,41 +54,30 @@ export const tools=spec.map(([name,description,fields,required])=>({name,descrip
   annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:true},
   inputSchema:{type:'object',additionalProperties:false,required,properties:Object.fromEntries(fields.map(k=>[k,properties[k]]))}}))
 
-const noReports={worked:0,failed:0,total:0,success_rate_percent:null,last_reported_success:null}
-function stats(r){
-  if(!r)return {...noReports}
-  return {worked:r.yes_count,failed:r.total-r.yes_count,total:r.total,
-    success_rate_percent:Math.round(1000*r.yes_count/r.total)/10,last_reported_success:r.latest}
-}
-async function counts(db,items){
-  if(!db||!items.length)return
-  const byId=new Map()
-  for(let i=0;i<items.length;i+=60){
-    const ids=items.slice(i,i+60).map(x=>x.id)
-    const query='SELECT offer, count(*) total, sum(worked) yes_count, max(CASE WHEN worked=1 THEN reported_at END) latest FROM reports WHERE offer IN ('+ids.map(()=>'?').join(',')+') GROUP BY offer'
-    const rows=await db.prepare(query).bind(...ids).all()
-    for(const row of rows.results)byId.set(row.offer,row)
-  }
-  for(const offer of items)offer.community=stats(byId.get(offer.id))
+function checkedOffer(o,site,now){
+  const base=roots[site]
+  if(!o||typeof o.source_url!=='string'||!o.source_url.startsWith(base)||
+     !new URL(o.source_url).href.startsWith(base)||!/^[-A-Za-z0-9_]{2,48}$/.test(o.code)||
+     !['any','new','returning'].includes(o.customer)||!['>','>='].includes(o.operator)||
+     !Number.isFinite(o.discount)||!Number.isFinite(o.minimum)||o.discount<=0||o.discount>o.minimum||
+     o.currency!=='USD'||!/^([A-Z]{2}|GLOBAL)$/.test(o.country))throw Error('Invalid offer')
+  const day=localDay(now,o.time_zone)
+  return o.start<=day && day<=o.end && o.publisher_check?.result!=='rejected'
 }
 async function catalogue(site,env){
-  requireInput(own(roots,site),'Unknown site')
+  requireInput(typeof site==='string'&&own(roots,site),'Unknown site')
   if(env.loadFeed)return normalize(await (await env.loadFeed(roots[site]+'coupons.json')).json(),site)
   const base=roots[site]
   // Prefer the versioned data including evidence. Allow the original format during rollouts.
   for(const path of ['api/v1/coupons.json','coupons.json']){
     try{
-      const response=await fetch(base+path,{headers:{Accept:'application/json','User-Agent':'AliExpressCodes-Reader/1.0'}})
+      const response=await fetch(base+path,{redirect:'manual',headers:{Accept:'application/json','User-Agent':'AliExpressCodes-Reader/1.0'}})
       if(!response.ok)throw Error('status '+response.status)
       const feed=await response.json()
       if(path==='coupons.json')return normalize(feed,site)
       if(feed.site!==site||feed.source!==base||!Array.isArray(feed.offers))throw Error('Unexpected source')
       const date=new Date()
-      return feed.offers.filter(o=>{
-        const today=localDay(date,o.time_zone)
-        return o.start<=today && today<=o.end && o.source_url.startsWith(base) &&
-          o.currency==='USD' && o.publisher_check?.result!=='rejected'
-      })
+      return feed.offers.filter(o=>checkedOffer(o,site,date))
     }catch(e){console.error('Coupon feed',site,path,String(e.message).slice(0,160))}
   }
   throw Error('Both data sources are unavailable')
@@ -112,18 +101,15 @@ export async function lookup(args,env={},mode='list'){
   items.sort((a,b)=>b.discount-a.discount||a.minimum-b.minimum||a.id.localeCompare(b.id))
   if(mode==='best') items.splice(1)
   if(amount!==undefined)for(const o of items)o.estimated_subtotal=(cents(amount)-cents(o.discount))/100
-  if(env.DB){
-    try{await counts(env.DB,items.filter(o=>!o.community))}
-    catch(e){console.error('Community lookup failed',String(e.message).slice(0,120))}
-  }
   return {site,source:roots[site],currency:'USD',count:items.length,offers:items,
     note:'Publisher terms, inclusive dates. Global availability varies. Community reports are unverified. Confirm the discount at checkout.'}
 }
 
 export async function rpc(message,env){
-  const id=message?.id??null
+  const raw=message?.id
+  const id=(typeof raw==='string'&&raw.length<=256)||Number.isSafeInteger(raw)?raw:null
   const error=(code,message)=>({jsonrpc:'2.0',id,error:{code,message}})
-  if(message?.jsonrpc!=='2.0'||typeof message.method!=='string')return error(-32600,'Invalid Request')
+  if((own(message||{},'id')&&id===null)||message?.jsonrpc!=='2.0'||typeof message.method!=='string')return error(-32600,'Invalid Request')
   if(!own(message,'id'))return null
   const {method,params={}}=message
   const versions=['2026-07-28','2025-11-25','2025-06-18','2025-03-26','2024-11-05']
@@ -151,21 +137,6 @@ export async function rpc(message,env){
   return {jsonrpc:'2.0',id,result}
 }
 
-// Reports are anonymous device signals. They never certify a purchase.
-async function report(input,env){
-  requireInput(input && typeof input.offer==='string' && typeof input.worked==='boolean' &&
-    typeof input.device==='string' && /^[a-f0-9-]{36}$/i.test(input.device) &&
-    Object.keys(input).every(k=>['offer','worked','device','site'].includes(k)),'Invalid report')
-  const item=(await catalogue(input.site,env)).find(x=>x.id===input.offer)
-  requireInput(item,'Offer no longer listed')
-  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input.offer+'|'+input.device))
-  const voter=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')
-  await env.DB.prepare('INSERT INTO reports (offer,voter,worked,reported_at) VALUES (?,?,?,?) ON CONFLICT(offer,voter) DO UPDATE SET worked=excluded.worked,reported_at=excluded.reported_at WHERE reports.worked!=excluded.worked')
-    .bind(item.id,voter,Number(input.worked),new Date().toISOString()).run()
-  await counts(env.DB,[item])
-  return item.community
-}
-
 const documentation=`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AliExpress coupon API · Independent guide</title>
@@ -182,44 +153,89 @@ const documentation=`<!doctype html><html lang="en"><meta charset="utf-8">
 <pre>{"jsonrpc":"2.0","id":1,"method":"tools/list"}</pre>
 <p>${tools.map(t=>'<code>'+t.name+'</code>').join(' · ')}</p>
 <h2>How to read the data</h2><p>Dates are inclusive in the specified time zone. A strict minimum excludes the amount shown. A missing result can mean the campaign ended or the order does not qualify.</p>
-<p>“Worked” and “Didn’t work” are unverified visitor reports. The guides count one current report per GitHub account for each set of terms. Reports on GitHub are public. The percentage is the share of positive reports, not an acceptance guarantee. Without reports it is null. No purchase data is requested. Only AliExpress can confirm a discount at checkout.</p>
+<p>“Worked” and “Didn’t work” are unverified visitor reports. Reports are separate from coupon terms. Only reviewed reports count, once per GitHub account per offer. Reports never determine discounts or eligibility. Reports on GitHub are public. The service allows 60 API or MCP calls per client address and 600 overall per minute. Temporary rate counters are separate from coupon data. The percentage is the share of positive reports, not an acceptance guarantee. Without reports it is null. No purchase data is requested. Only AliExpress can confirm a discount at checkout.</p>
 <footer>Independent coupon data · USD</footer></main></html>`
 
+// The public service has no coupon or report write path. D1 stores quota counters only.
+const windows=new Map()
+let currentMinute=-1
+export async function quota(request,env,now=Date.now()){
+  const minute=Math.floor(now/60000)
+  if(currentMinute!==minute){windows.clear();currentMinute=minute}
+  const retry=60-Math.floor(now/1000)%60
+  const global='all'
+  if(windows.get(global)>=600)return retry
+  // Use the platform-assigned client address, never a caller's X-Forwarded-For.
+  const ip=request.headers.get('CF-Connecting-IP')||'shared'
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(minute+'|'+ip))
+  const client=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')
+  async function take(bucket,maximum){
+    if(windows.get(bucket)>=maximum)return false
+    let hits
+    if(env.DB){
+      const sql='INSERT INTO rate_windows(minute,bucket,hits) VALUES (?,?,1) ON CONFLICT(minute,bucket) DO UPDATE SET hits=hits+1 WHERE hits<? RETURNING hits'
+      const {results}=await env.DB.prepare(sql).bind(minute,bucket,maximum).all()
+      hits=results[0]?.hits
+      if(bucket===global&&hits===1)await env.DB.prepare('DELETE FROM rate_windows WHERE minute < ?').bind(minute).run()
+    }else if(env.local===true){
+      hits=(windows.get(bucket)||0)+1
+    }else throw Error('Unavailable quota storage')
+    if(currentMinute===minute)windows.set(bucket,hits??maximum)
+    if(hits===maximum)console.warn('Coupon service quota reached',bucket===global?'service':'client',minute)
+    return Number.isInteger(hits)&&hits>0&&hits<=maximum
+  }
+  if(!await take(client,60)||!await take(global,600))return retry
+  return 0
+}
+
 export default {async fetch(request,env){
- const url=new URL(request.url), path=url.pathname, origin=request.headers.get('Origin')
- const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
-   'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS',
-   'Access-Control-Allow-Headers':'Content-Type,MCP-Protocol-Version,Accept,Mcp-Session-Id'}
+ const url=new URL(request.url),path=url.pathname,origin=request.headers.get('Origin')
+ const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',
+  'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY',
+  'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  'Permissions-Policy':'camera=(), microphone=(), geolocation=()',
+  'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type,MCP-Protocol-Version,Accept,Mcp-Session-Id'}
  const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers})
- if(request.method==='OPTIONS')return new Response(null,{status:204,headers})
  const mcp=path==='/mcp'||path==='/api/mcp'
+ if(!mcp&&!['/','/api/best','/api/coupons'].includes(path))return json({error:'Not found'},404)
+ if(mcp&&origin&&!['https://aliexpresscodes.github.io',url.origin,'https://chatgpt.com'].includes(origin))return json({error:'Origin not allowed'},403)
+ const method=mcp?'POST':'GET'
+ headers['Access-Control-Allow-Methods']=method+', OPTIONS'
+ if(request.method==='OPTIONS')return new Response(null,{status:204,headers})
+ if(request.method!==method)return new Response(null,{status:405,headers:{...headers,Allow:method+', OPTIONS'}})
+ if(url.search.length>512)return json({error:'Query too long'},414)
+ if(path==='/')return new Response(documentation,{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
  try{
-  if(request.method==='GET' && path==='/')return new Response(documentation,{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
-  if(request.method==='GET' && ['/api/best','/api/coupons'].includes(path))
-    return json(await lookup(Object.fromEntries(url.searchParams),env,path==='/api/best'?'best':'list'))
-  if(!mcp&&path!=='/api/reports')return json({error:'Unknown path'},404)
-  if(request.method!=='POST')return new Response(null,{status:405,headers:{...headers,Allow:'POST, OPTIONS'}})
-  if(origin && !['https://aliexpresscodes.github.io',url.origin,'https://chatgpt.com'].includes(origin))return json({error:'Invalid origin'},403)
+  const wait=await quota(request,env)
+  if(wait){
+    headers['Retry-After']=String(wait)
+    return json({error:'Too many requests'},429)
+  }
+  if(!mcp){
+    const args=Object.fromEntries(url.searchParams)
+    if(url.searchParams.size!==Object.keys(args).length)throw new Invalid('Duplicate query parameter')
+    return json(await lookup(args,env,path==='/api/best'?'best':'list'))
+  }
   if(!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''))return json({error:'Use application/json'},415)
-  const limit=mcp?65536:2048
+  const limit=16384
   if(Number(request.headers.get('Content-Length'))>limit)return json({error:'Request too large'},413)
-  let body=''
+  let body='',size=0
   if(request.body){
     const decoder=new TextDecoder()
     for await(const block of request.body){
+      size+=block.byteLength
+      if(size>limit)return json({error:'Request too large'},413)
       body+=decoder.decode(block,{stream:true})
-      if(body.length>limit)return json({error:'Request too large'},413)
     }
     body+=decoder.decode()
   }
   let data
-  try{data=JSON.parse(body)}catch{return json(mcp?{jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}}:{error:'Invalid JSON'},400)}
-  if(mcp){
-    const response=await rpc(data,env)
-    return response?json(response):new Response(null,{status:202,headers})
-  }
-  if(origin!=='https://aliexpresscodes.github.io')return json({error:'Use the coupon guides'},403)
-  return json(await report(data,env))
- }catch(e){return e instanceof Invalid?json({error:e.message},400):json({error:'Service temporarily unavailable'},503)}
+  try{data=JSON.parse(body)}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400)}
+  const response=await rpc(data,env)
+  return response?json(response):new Response(null,{status:202,headers})
+ }catch(e){
+  if(e instanceof Invalid)return json({error:e.message},400)
+  console.error('Read service unavailable',path)
+  return json({error:'Service temporarily unavailable'},503)
+ }
 }}
-
