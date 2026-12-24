@@ -139,9 +139,8 @@ def write_guides(out,base,items,campaigns,now):
             r=max(valid,key=lambda r:r['discount'])
             examples.append(f'<li>At {amount(value)}, try <code>{r["code"]}</code> for {amount(r["discount"])} off. Estimated subtotal {amount(Decimal(value)-Decimal(str(r["discount"])))}.</li>')
     docs['usa-coupons']='For a US shipping address, compare the US-only tiers first. Selecting USD does not make a global code valid in the US. <a href="../en-US/">Open the US codes and dates</a><h2>US order examples</h2>'+('<ul>'+''.join(examples)+'</ul>' if examples else '<p>No current US-only offers.</p>')+'<p>These estimates exclude shipping and taxes. Compare the final order total, especially if adding an item to reach a discount tier.</p>'
-    troubleshooting_intro='Start with the exact message shown at checkout.'
-    docs['coupon-not-working']=f'''
-<p>{troubleshooting_intro} If your AliExpress promo code fails, note the delivery country, the items selected for checkout and the total before the code. Change one thing at a time so you can tell which condition affected the discount.</p>
+    docs['coupon-not-working']='''
+<p>Start with the exact message shown at checkout. If your AliExpress promo code fails, note the delivery country, the items selected for checkout and the total before the code. Change one thing at a time so you can tell which condition affected the discount.</p>
 
 <h2>Code invalid or unrecognized</h2>
 <p>Copy the code again and paste it into the promo code field. Remove any spaces or brackets around it. If you typed it by hand, check for lookalike characters such as the letter O and the number 0.</p>
@@ -242,13 +241,17 @@ def write_guides(out,base,items,campaigns,now):
 '''
     docs['contact']='To report a code that no longer works, include the code, destination country and exact error message. Reports are public. Never post order numbers, addresses, account details or payment information.<p><a href="https://github.com/AliExpressCodes/aliexpress-promo-code/issues/new">Report a problem on GitHub</a></p><p>For delivery, returns or refunds, open the order in your AliExpress account. We cannot handle individual orders.</p>'
     docs['review-policy']='The publisher supplies campaign terms. The build checks dates, duplicate entries, discount amounts and minimums. A date check is not a checkout test.<h2>What the data means</h2><p>Global is a list label, not worldwide eligibility. “Any” means no specific buyer type was supplied. A null verification date means no checkout check is recorded. The update date refers to an editorial change, not a successful purchase.</p><h2>Corrections</h2><p>Use the contact page to report restrictions. An editor can correct the threshold or disable an offer. Scheduled builds remove expired codes from listings, the calculator and the feed.</p>'
-    intros={'about':about_intro,'coupon-calculator':calculator_intro,'coupon-not-working':troubleshooting_intro}
+    descriptions={
+        'about':about_intro,
+        'coupon-calculator':calculator_intro,
+        'coupon-not-working':'AliExpress promo code not working? Match your checkout error to a fix for order minimums, country restrictions, expired codes or missing discounts.',
+    }
     for key,body in docs.items():
         path=out/key
         path.mkdir(exist_ok=True)
         title='About AliExpressCodes and our coupon guides' if key=='about' else 'AliExpress · '+titles[key]
         url=base+'/'+key+'/'
-        desc=e(intros.get(key,body.split('<',1)[0][:160]))
+        desc=e(descriptions.get(key,body.split('<',1)[0][:160]))
         schema=json.dumps({'@context':'https://schema.org','@type':{'about':'AboutPage','contact':'ContactPage'}.get(key,'WebPage'),'url':url,'name':title,'breadcrumb':crumbs(base,url,title)})
         (path/'index.html').write_text(f'''<!doctype html><html lang="en">{HEAD_START}<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><link rel="stylesheet" href="../style.css">{verification()}<script type="application/ld+json">{schema}</script></head><body><a href="../">← Global promo codes</a><main class="reference"><section class="guide"><h1>{title}</h1><small>Updated {modified} · Publisher supplied · Not checkout tested</small>{body}</section></main>{guides(base)}</body></html>'''.replace('</ul></p>','</ul>').replace('</script></p>','</script>'))
 
