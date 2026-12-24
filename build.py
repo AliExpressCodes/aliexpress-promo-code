@@ -127,8 +127,7 @@ def head(loc,p,body):
     data={'@context':'https://schema.org','@type':'WebPage','name':p['title'],'description':p['description'],'url':url,'inLanguage':loc,'image':base+'/promo.webp','isPartOf':{'@type':'WebSite','name':pages['en']['title'],'url':base+'/'}}
     discovery.structured(data,body,local_items(loc),loc,base)
     schema=json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')
-    return f"""<!doctype html><html lang="{loc}" dir="{'rtl' if loc.startswith('ar') else 'ltr'}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!doctype html><html lang="{loc}" dir="{'rtl' if loc.startswith('ar') else 'ltr'}">{discovery.HEAD_START}
 {discovery.verification()}<link rel="alternate" type="application/json" href="{esc(base)}/coupons.json"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{esc(url)}">{links}
 <meta name="robots" content="max-image-preview:large"><meta property="og:type" content="website">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">

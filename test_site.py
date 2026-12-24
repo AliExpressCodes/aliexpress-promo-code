@@ -9,6 +9,15 @@ with tempfile.TemporaryDirectory() as d:
             assert result.returncode
             return
         assert not result.returncode,result.stderr
+        for path in (root/'_site').rglob('index.html'):
+            html=path.read_text()
+            if path==root/'_site/en/index.html':
+                assert 'googletagmanager.com' not in html
+                continue
+            head=html.split('<head>',1)[1].split('</head>',1)[0]
+            assert html.count('googletagmanager.com/gtm.js')==1, path
+            assert 'https://www.googletagmanager.com/gtm.js?id=GTM-TS2Z9L26' in head, path
+            assert head.count("gtag('js', new Date())")==1, path
         return {p.parent.name:p.read_text() for p in (root/'_site').rglob('index.html') if 'hreflang=' in p.read_text()}
     current='2026-12-20T12:00:00+00:00'
     for instant,total,us in [('2026-12-03T07:59:59+00:00',0,0),('2026-12-03T08:00:00+00:00',0,7),(current,11,18),('2027-01-01T07:59:59+00:00',11,18),('2027-01-01T08:00:00+00:00',11,11),('2027-01-02T00:00:00+00:00',0,0)]:

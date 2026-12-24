@@ -14,6 +14,17 @@ def updated():
     return datetime.fromtimestamp(max(p.stat().st_mtime for p in [Path('coupons.csv'),Path('campaigns.csv'),*Path('content').glob('*')]),timezone.utc).date().isoformat()
 modified=updated()
 
+HEAD_START = """<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TS2Z9L26"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+"""
+
 def verification():
     tags=''
     settings=json.loads(Path('content/verification.json').read_text())
@@ -211,7 +222,7 @@ def write_guides(out,base,items,campaigns,now):
         url=base+'/'+key+'/'
         desc=e(intros.get(key,body.split('<',1)[0][:160]))
         schema=json.dumps({'@context':'https://schema.org','@type':{'about':'AboutPage','contact':'ContactPage'}.get(key,'WebPage'),'url':url,'name':title,'breadcrumb':crumbs(base,url,title)})
-        (path/'index.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><link rel="stylesheet" href="../style.css">{verification()}<script type="application/ld+json">{schema}</script><body><a href="../">← Global promo codes</a><main class="reference"><section class="guide"><h1>{title}</h1><small>Updated {modified} · Publisher supplied · Not checkout tested</small>{body}</section></main>{guides(base)}</body></html>'''.replace('</ul></p>','</ul>').replace('</script></p>','</script>'))
+        (path/'index.html').write_text(f'''<!doctype html><html lang="en">{HEAD_START}<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><link rel="stylesheet" href="../style.css">{verification()}<script type="application/ld+json">{schema}</script></head><body><a href="../">← Global promo codes</a><main class="reference"><section class="guide"><h1>{title}</h1><small>Updated {modified} · Publisher supplied · Not checkout tested</small>{body}</section></main>{guides(base)}</body></html>'''.replace('</ul></p>','</ul>').replace('</script></p>','</script>'))
 
 def publish(out,base,items,campaigns,now,paths,pages):
     write_guides(out,base,items,campaigns,now)
