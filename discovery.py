@@ -128,15 +128,38 @@ def write_guides(out,base,items,campaigns,now):
 <ul><li>Nov 30 – Dec 3 · Cyber Monday</li><li>Dec 7–13 · Gift Season / Christmas Sale</li><li>Dec 15–18 · Snowfall Offers / Sunshine Savings / Los Reyes Magos</li><li>Dec 20–23 · Brand Day</li><li>Payday · Dec 25–28 in the UK and Dec 26–29 in Saudi Arabia, the UAE, Kuwait, Oman, Qatar and Bahrain.</li></ul>
 <h2>Coupon validity dates</h2>'''+'Campaigns supplied to this guide, not a complete store calendar. Both dates are inclusive in the time zone shown. Scheduled refreshes may be delayed.<ul>'+''.join(cal)+'</ul>'
     docs['coupon-calculator']='Compare offers for an eligible subtotal in USD. Choose the offer pool, not the currency of your cart. A US offer requires a US delivery address.<label>Offer pool<select id="market"><option value="global">Global</option><option value="en-US">USA exclusive</option></select></label><label>Account<select id="buyer"><option value="returning">Returning</option><option value="new">New</option></select></label><label>Eligible subtotal (USD)<input type="number" min="0" step="0.01" value="100" id="sum"></label><output id="result" aria-live="polite"></output><p>Estimates exclude delivery charges and taxes. The highest eligible discount is selected without stacking codes. Account restrictions may still apply.</p><script src="../calculator.js" defer></script>'
-    docs['about']='An independent guide to AliExpress promo codes. We publish offer thresholds, dates and examples in USD. Regional pages translate the global list. The US page adds US-only offers. We are not AliExpress and cannot access your orders.'
+    about_intro='AliExpressCodes is an independent guide to AliExpress promo codes. We help shoppers compare discounts by delivery country, order value and account type.'
+    docs['about']=f'''
+<p>{about_intro}</p>
+<p>We publish coupon information. AliExpress runs the checkout and decides whether a discount applies to your order. We have no access to your account, purchases or payment details.</p>
+
+<h2>Where our listings come from</h2>
+<p>Our publisher supplies the codes and campaign terms. For each offer, we record the discount in US dollars, the minimum order amount, the dates and any customer restrictions supplied. One code can have two entries if first-time and returning customers get different discounts.</p>
+<p>Each time we rebuild the guide, we check for duplicate entries, invalid amounts and conflicting start and end dates. We use the campaign’s time zone to decide which offers to display. Once the promotion ends, the next build removes it from the active list and the calculator.</p>
+<a href="../review-policy/">Read our coupon review policy</a>
+
+<h2>What the country pages tell you</h2>
+<p>Most country pages explain the Global offers in the local language. For example, an offer on the Italian page may also appear on the French page. Its presence on both pages doesn’t confirm that it works for every address in either country. The US guide also lists US-only offers separately when available.</p>
+<p>Choose your delivery country on AliExpress before comparing codes. If you shop in another currency, check the eligible subtotal in US dollars. Changing the display currency alone won’t change which country offers you can use.</p>
+
+<h2>How we interpret order minimums</h2>
+<p>Suppose an offer requires an order <em>over $50</em>. A qualifying subtotal of exactly $50 falls short, while $50.01 meets the minimum. An offer for <em>$50 or more</em> includes exactly $50. This distinction matters when a store discount brings your basket down to the threshold.</p>
+<a href="../coupon-calculator/">Compare discounts for your subtotal</a>
+
+<h2>What a checkout report means</h2>
+<p>The update date shows when we edited the guide. A code can still be within its advertised dates even if shoppers have used up the available redemptions. A successful report describes one shopper’s experience. Check that the discount appears in your own order summary before paying.</p>
+<p>If you spot an incorrect minimum or a missing restriction, send the code, delivery country and the exact error message. Reports on GitHub are public. Leave out order numbers, names, addresses and payment details. For help with a delivery, return or refund, open the order in your AliExpress account.</p>
+<a href="../contact/">Report a listing error</a>
+<a href="../coupon-not-working/">Troubleshoot a declined code</a>
+'''
     docs['contact']='To report a code that no longer works, include the code, destination country and exact error message. Reports are public. Never post order numbers, addresses, account details or payment information.<p><a href="https://github.com/AliExpressCodes/aliexpress-promo-code/issues/new">Report a problem on GitHub</a></p><p>For delivery, returns or refunds, open the order in your AliExpress account. We cannot handle individual orders.</p>'
     docs['review-policy']='The publisher supplies campaign terms. The build checks dates, duplicate entries, discount amounts and minimums. A date check is not a checkout test.<h2>What the data means</h2><p>Global is a list label, not worldwide eligibility. “Any” means no specific buyer type was supplied. A null verification date means no checkout check is recorded. The update date refers to an editorial change, not a successful purchase.</p><h2>Corrections</h2><p>Use the contact page to report restrictions. An editor can correct the threshold or disable an offer. Scheduled builds remove expired codes from listings, the calculator and the feed.</p>'
     for key,body in docs.items():
         path=out/key
         path.mkdir(exist_ok=True)
-        title='AliExpress · '+titles[key]
+        title='About AliExpressCodes and our coupon guides' if key=='about' else 'AliExpress · '+titles[key]
         url=base+'/'+key+'/'
-        desc=e(re.sub('<[^>]+>',' ',body.split('<')[0])[:160])
+        desc=e(about_intro if key=='about' else body.split('<')[0][:160])
         schema=json.dumps({'@context':'https://schema.org','@type':{'about':'AboutPage','contact':'ContactPage'}.get(key,'WebPage'),'url':url,'name':title,'breadcrumb':crumbs(base,url,title)})
         (path/'index.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><link rel="stylesheet" href="../style.css">{verification()}<script type="application/ld+json">{schema}</script><body><a href="../">← Global promo codes</a><main class="reference"><section class="guide"><h1>{title}</h1><small>Updated {modified} · Publisher supplied · Not checkout tested</small>{body}</section></main>{guides(base)}</body></html>'''.replace('</ul></p>','</ul>').replace('</script></p>','</script>'))
 
