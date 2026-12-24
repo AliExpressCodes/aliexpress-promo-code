@@ -108,14 +108,17 @@ def table(items):
         rows+=f'<li><code dir="ltr">{r["code"]}</code> · {amount(r["discount"])} off · {op} {amount(r["minimum_order"])} USD · {tag} · {r["valid_from"]} – {r["valid_until"]} ({r["timezone"]})</li>'
     return '<ul>'+rows+'</ul>'
 
+def best_offer(items,scope,buyer,subtotal):
+    matches=(r for r in items if r['scope']==scope and r['customer'] in ('any',buyer)
+             and qualify(r,subtotal))
+    return max(matches,key=lambda r:r['discount'],default=None)
+
 def calculator_examples(items):
     """Render the same single-code comparison as calculator.js for sample carts."""
     rows=[]
     for scope,buyer,subtotal in [('global','new',30),('global','returning',30),
                                  ('global','returning',100),('en-US','returning',100)]:
-        matches=(r for r in items if r['scope']==scope and r['customer'] in ('any',buyer)
-                 and qualify(r,subtotal))
-        best=max(matches,key=lambda r:r['discount'],default=None)
+        best=best_offer(items,scope,buyer,subtotal)
         if best is None:
             continue
         market='Global' if scope=='global' else 'USA exclusive'

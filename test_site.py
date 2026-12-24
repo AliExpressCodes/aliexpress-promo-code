@@ -1,5 +1,6 @@
 import tempfile,subprocess,sys,os,shutil,re,json
 from pathlib import Path
+from html import unescape
 with tempfile.TemporaryDirectory() as d:
     root=Path(d)/'test'
     shutil.copytree(Path(__file__).parent,root,ignore=shutil.ignore_patterns('_site','preview.html','.git'))
@@ -23,6 +24,21 @@ with tempfile.TemporaryDirectory() as d:
     for instant,total,us in [('2026-12-03T07:59:59+00:00',0,0),('2026-12-03T08:00:00+00:00',0,7),(current,11,18),('2027-01-01T07:59:59+00:00',11,18),('2027-01-01T08:00:00+00:00',11,11),('2027-01-02T00:00:00+00:00',0,0)]:
         pages=build(instant)
         assert len(pages)==14
+        home=pages['_site']
+        faq=home.split('id="faq">',1)[1].split('</section>',1)[0]
+        groups=json.loads((root/'content/coupon-faq.json').read_text())
+        for group in groups:
+            assert faq.count('id="faq-'+group['id']+'"')==1
+            assert (root/'_site'/group['guide']/'index.html').is_file()
+            for item in group['items']:
+                assert unescape(faq).count('<summary>'+item['question']+'</summary>')==1
+        pairs=[(unescape(q),unescape(a)) for q,a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',home)]
+        schema=json.loads(re.search('ld[+]json">(.*?)</script>',home)[1])['hasPart']
+        assert pairs==[(q['name'],q['acceptedAnswer']['text']) for q in schema['mainEntity']]
+        assert len({q for q,a in pairs})==len(pairs)
+        assert ('IFP0ZHTK would save $9' in faq)==bool(total)
+        assert ('IFPEWTV9 would save $14' in faq)==(us>total)
+        assert all('href="../#faq"' in pages[loc] for loc in ('en-US','en-GB','en-CA'))
         calc=(root/'_site/coupon-calculator/index.html').read_text()
         assert '<link rel="canonical" href="https://example.org/shop/coupon-calculator/">' in calc
         assert 'Which amount should I enter?' in calc and '../calculator.js' in calc

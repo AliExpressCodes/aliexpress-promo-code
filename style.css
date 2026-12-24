@@ -40,6 +40,9 @@ footer{margin:30px 0}a{display:inline-block}
 .guide summary{padding:14px 0;cursor:pointer;font-weight:bold}
 .guide details{border-top:1px solid #d8e1df}
 .guide details p{margin:0 0 16px;color:#33495d}
+#faq h3{color:#113c37;font-size:1.15rem;margin:24px 0 10px;scroll-margin-top:16px}
+#faq details[open] summary{color:#116348}
+#faq .faq-guide{display:inline-block;color:#145385;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .guide textarea{width:100%;font:inherit}
 .estimate{background:#e3f1eb;color:#10483c;padding:14px 18px;border-radius:14px;gap:6px;font-size:15px}.estimate output{width:100%;font-weight:bold;font-size:17px}.estimate output:empty{display:none}
 #fullList{width:100%;border-spacing:0;border:1px solid #d6e2df;border-radius:12px;overflow:hidden;text-align:start}

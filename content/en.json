@@ -16,10 +16,6 @@
       "answer": "Some store discounts may work with a promo code. Try the combination at checkout and check which discounts remain."
     },
     {
-      "question": "How do I track an order?",
-      "answer": "Open My Orders, select the order and look for tracking information. Updates may take time after dispatch."
-    },
-    {
       "question": "Does a country page guarantee eligibility?",
       "answer": "No. These pages translate the same USD offers. Check the delivery address and eligible items at checkout. Changing currency alone does not unlock a code."
     },
@@ -29,6 +25,10 @@
     }
   ],
   "order-help": [
+    {
+      "question": "How do I track an order?",
+      "answer": "Open My Orders, select the order and look for tracking information. Updates may take time after dispatch."
+    },
     {
       "question": "Tracking stopped and the delivery date passed",
       "answer": "Check the carrier’s site with the tracking number. Save the last update. Report non-delivery from the order before the claim deadline shown there."

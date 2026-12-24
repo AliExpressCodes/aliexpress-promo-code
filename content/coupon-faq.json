@@ -1,0 +1,124 @@
+[
+  {
+    "id": "eligibility",
+    "title": "Delivery country and account",
+    "guide": "usa-coupons",
+    "label": "Compare US coupon offers",
+    "items": [
+      {
+        "question": "How can I find AliExpress coupons that are valid for delivery to the United States?",
+        "example_scope": "en-US",
+        "answer": "Set your shipping address to the United States before shopping. Check the USA exclusive section for a code whose dates and minimum fit your order. Try it on the payment screen and look for the discount in the order summary. If no US code is listed, check the Global offers for eligibility."
+      },
+      {
+        "question": "Do AliExpress coupon offers differ between the US and other countries?",
+        "answer": "Yes. A US promotion can have its own codes, order minimums, dates and redemption limits. For US delivery, try the USA exclusive and Global options separately and compare the accepted totals. Outside the US, setting prices to USD does not make a US-only code eligible."
+      },
+      {
+        "question": "How can I tell whether an AliExpress coupon is valid in my country?",
+        "answer": "Select the country where the parcel will arrive and check the promotion’s list of eligible destinations. A Global label means the offer appears in our shared list. It does not guarantee acceptance for every address. Confirm the reduction at checkout before paying."
+      },
+      {
+        "question": "Are AliExpress coupons available to returning customers, or only to new users?",
+        "answer": "Returning customers can use offers that allow repeat orders. Look for the returning customer label and check the terms of any offer that leaves account type unspecified. A welcome offer may disappear when you sign in to an account with an earlier purchase."
+      },
+      {
+        "question": "What account requirements should I check before trying an AliExpress coupon?",
+        "answer": "Sign in to the account you will use to pay. Check whether the offer requires a first order, a particular customer group or an unused redemption. If a previous order was cancelled or refunded, check the offer status in your account before assuming you can claim it again."
+      }
+    ]
+  },
+  {
+    "id": "checkout",
+    "title": "Using coupons at checkout",
+    "guide": "new-user",
+    "label": "Check first-order offers",
+    "items": [
+      {
+        "question": "What is the difference between AliExpress coupons, promo codes, and seller coupons?",
+        "answer": "An AliExpress coupon is issued by the platform and may cover eligible items from several stores. A seller coupon applies to qualifying items from one store. A promo code is the text you enter to claim a discount. Check who issued it to see where you can use it."
+      },
+      {
+        "question": "Where do I enter an AliExpress coupon code during checkout?",
+        "answer": "On the checkout screen, look for the promo code field near the order summary. Expand the discounts section if needed, paste the code and choose Apply. Check the amount due before placing the order. A coupon you already collected may appear as a separate discount without typing a code."
+      },
+      {
+        "question": "Can I use more than one coupon on a single AliExpress order?",
+        "answer": "Some seller coupons and platform discounts can work together. Apply one promo code at a time and check which discount lines remain. If a $7 code replaces a $5 automatic discount, the extra saving is $2. If both stay and nothing else changes, the combined saving is $12."
+      },
+      {
+        "question": "Can I use an AliExpress coupon on sale items or products with seller discounts?",
+        "answer": "Sometimes. Open the offer terms and look for exclusions covering the sale, product or seller. Check the amount left after the seller discount. A sale price may lower the qualifying subtotal below the promo code minimum even when the product itself is eligible."
+      },
+      {
+        "question": "Are AliExpress first-order coupons better than discounts for existing customers?",
+        "answer": "Compare both the minimum spend and the final price. A larger first-order discount may apply to fewer products or replace a welcome price. If you qualify for a welcome deal, note the total before applying a code and keep the lower of the two totals available to your account."
+      }
+    ]
+  },
+  {
+    "id": "savings",
+    "title": "Order value and savings",
+    "guide": "coupon-calculator",
+    "label": "Calculate your discount",
+    "items": [
+      {
+        "question": "Which AliExpress coupon can I use for my cart total, and what will my final savings be?",
+        "example_scope": "global",
+        "answer": "Use the coupon calculator with your eligible merchandise subtotal in USD, delivery market and account type. It picks the largest single discount that matches the listed terms. To see what you actually save, compare the final totals with and without the code, keeping the same items and shipping method."
+      },
+      {
+        "question": "How can I find AliExpress discounts that apply to a specific order value?",
+        "answer": "Start with the eligible amount you already plan to spend. Read the order value column and rule out every minimum above that amount. Among the remaining offers, compare the discounts for your account. If you have exactly $80, an offer marked “over $80” is still out of reach."
+      },
+      {
+        "question": "How do I check whether an AliExpress coupon has a minimum order amount?",
+        "answer": "Check the order value next to the code. “From $50” includes $50, while “over $50” requires at least $50.01 in eligible items. Use the amount after applicable seller discounts and leave out tax and shipping. For a store coupon, count only qualifying items from that store."
+      },
+      {
+        "question": "How can I estimate my AliExpress savings before placing an order?",
+        "answer": "Subtract the discount from the qualifying subtotal, then add the remaining items, shipping and the tax shown at checkout. For example, $80 in eligible items with an $8 discount leaves $72. With $4 shipping and $3 tax, the estimated total is $79, assuming there are no other charges."
+      },
+      {
+        "question": "How do I compare AliExpress coupons for different cart subtotals?",
+        "answer": "Calculate the cost of each basket after its best available discount. If a $48 basket saves $3, you pay $45. Add a $4 item and suppose the new basket saves $6. You now pay $46, so the extra item costs you $1 before any change in shipping or tax."
+      }
+    ]
+  },
+  {
+    "id": "errors",
+    "title": "Rejected codes",
+    "guide": "coupon-not-working",
+    "label": "Troubleshoot checkout errors",
+    "items": [
+      {
+        "question": "Why is my AliExpress coupon not working at checkout?",
+        "answer": "Start with the checkout message. For an invalid code, paste only the letters and numbers and remove stray spaces. For an eligibility error, check the address, account and selected products. If the campaign has run out of redemptions, try a different offer even if its end date is still ahead."
+      },
+      {
+        "question": "What should I do if my AliExpress order meets the minimum spend but the coupon is rejected?",
+        "answer": "Recalculate using only the items selected for checkout. For example, if a $65 basket contains an excluded $8 item, only $57 counts before further discounts. If you still meet the minimum, check for an account limit, a delivery restriction or an exhausted redemption quota."
+      },
+      {
+        "question": "Why does an AliExpress coupon show as available but not apply to my selected products?",
+        "answer": "A coupon can appear in your account even when it covers only certain stores, product variants or categories. Open its eligible products list if available. Test the item you want on its own, provided it meets the minimum, then add the other items back and check the discount after each change."
+      }
+    ]
+  },
+  {
+    "id": "timing",
+    "title": "Sale dates and timing",
+    "guide": "sale-calendar",
+    "label": "Check campaign dates",
+    "items": [
+      {
+        "question": "How do AliExpress coupon dates and campaign periods affect whether a code works?",
+        "answer": "Check the campaign’s start and end time in the stated time zone. Midnight Pacific Time falls several hours after midnight in Europe. A code can therefore be visible before it opens for redemption. Some offers also run out before their scheduled end."
+      },
+      {
+        "question": "Should I wait for an AliExpress campaign or use a coupon available now?",
+        "answer": "Save today’s checkout total for the exact variant, quantity and delivery method. Compare it with the campaign price after any changes to shipping or seller discounts. If you need the item soon, weigh the possible saving against delivery delays, stock changes and limited coupon quantities."
+      }
+    ]
+  }
+]

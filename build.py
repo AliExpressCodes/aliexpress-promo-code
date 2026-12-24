@@ -62,6 +62,36 @@ def period(c):
     zone='PT' if c['timezone']=='America/Los_Angeles' else c['timezone']
     return f'<bdi dir="ltr">{c["start"]} – {c["end"]} ({esc(zone)})</bdi>'
 
+def question_html(item):
+    return f'<details><summary>{esc(item["question"])}</summary><p>{esc(item["answer"])}</p></details>'
+
+def global_coupon_faq(items):
+    groups=json.loads(Path('content/coupon-faq.json').read_text())
+    links=[]
+    sections=[]
+    for group in groups:
+        anchor='faq-'+group['id']
+        title=esc(group['title'])
+        guide=group['guide']
+        if not re.fullmatch('[a-z-]+',anchor) or guide not in discovery.titles:
+            raise ValueError('Invalid coupon FAQ topic or guide')
+        links.append(f'<a href="#{anchor}">{title}</a>')
+        sections.append(f'<h3 id="{anchor}">{title}</h3>')
+        for item in group['items']:
+            if 'example_scope' in item:
+                scope=item['example_scope']
+                market={'global':'Global','en-US':'US-only'}[scope]
+                best=discovery.best_offer(items,scope,'returning',100)
+                if best:
+                    discount=Decimal(str(best['discount']))
+                    item['answer']+=(
+                        f' For a returning customer with a $100 eligible subtotal, the {market} code '
+                        f'{best["code"]} would save {discovery.amount(discount)} if accepted, leaving '
+                        f'{discovery.amount(100-discount)} before shipping and tax.')
+            sections.append(question_html(item))
+        sections.append(f'<a class="faq-guide" href="{guide}/">{esc(group["label"])} →</a>')
+    return '<nav class="jump" aria-label="Coupon topics">'+''.join(links)+'</nav>'+''.join(sections)
+
 def render(loc,page):
     lang=loc[:2]
     text=json.loads(Path('content',lang+'.json').read_text())
@@ -109,13 +139,19 @@ def render(loc,page):
         cards=''.join(cards),rows=''.join(table) or '<tr><td colspan="3">'+esc(text['empty'])+'</td></tr>',
         steps=''.join('<li>'+esc(item)+'</li>' for item in text['instructions']),
         announcement=f'<p class="example">{announcement}</p>' if announcement else '')
-    for k in ['faq','order-help']:
-        values[k]=''.join('<details><summary>'+esc(x['question'])+'</summary><p>'+esc(x['answer'])+'</p></details>' for x in text[k])
+    values['order-help']=''.join(map(question_html,text['order-help']))
+    values['faq']=global_coupon_faq(records) if loc=='en' else ''.join(map(question_html,text['faq']))
+    campaign_questions=[]
     for special in page.get('conditional',[]):
         if all(any(all(o[k]==v for k,v in req.items()) for o in active) for req in special['requires']):
             if 'question' in special:
-                values['faq']+='<details><summary>'+esc(special['question'])+'</summary><p>'+esc(special['answer'])+'</p></details>'
+                campaign_questions.append(question_html(special))
             else:template=template.replace('</ol>','</ol><p class="example">'+esc(special['example'])+'</p>')
+    if loc=='en' and campaign_questions:
+        values['faq']+='<h3>Current offer examples</h3>'
+    values['faq']+=''.join(campaign_questions)
+    if lang=='en' and loc!='en':
+        values['faq']+='<a class="faq-guide" href="../#faq">Explore all AliExpress coupon questions →</a>'
     template=template.replace('id="status"',f'id="status" data-label="{esc(page["offers"])}"')
     template=discovery.enhance(template,loc,local_items(loc),base,labels)
     return re.sub('@@([a-z-]+)@@',lambda m:values[m[1]],template)
