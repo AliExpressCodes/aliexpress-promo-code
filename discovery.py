@@ -97,6 +97,25 @@ def table(items):
         rows+=f'<li><code dir="ltr">{r["code"]}</code> · {amount(r["discount"])} off · {op} {amount(r["minimum_order"])} USD · {tag} · {r["valid_from"]} – {r["valid_until"]} ({r["timezone"]})</li>'
     return '<ul>'+rows+'</ul>'
 
+def calculator_examples(items):
+    """Render the same single-code comparison as calculator.js for sample carts."""
+    rows=[]
+    for scope,buyer,subtotal in [('global','new',30),('global','returning',30),
+                                 ('global','returning',100),('en-US','returning',100)]:
+        matches=(r for r in items if r['scope']==scope and r['customer'] in ('any',buyer)
+                 and qualify(r,subtotal))
+        best=max(matches,key=lambda r:r['discount'],default=None)
+        if best is None:
+            continue
+        market='Global' if scope=='global' else 'USA exclusive'
+        after=Decimal(subtotal)-Decimal(str(best['discount']))
+        rows.append(f'<li><span><b>{market} · {buyer} customer · {amount(subtotal)}</b><br>'
+                    f'<code>{e(best["code"])}</code> saves {amount(best["discount"])} '
+                    f'and brings the subtotal to <b>{amount(after)}</b>.</span></li>')
+    if not rows:
+        return '<p>No listed codes match these example baskets. Check the current minimums for your own order.</p>'
+    return '<ul>'+''.join(rows)+'</ul>'
+
 def write_guides(out,base,items,campaigns,now):
     docs={}
     for slug,kind,lead in [('new-user','new','Check that your account qualifies for a first-order promotion. Compare any automatic welcome discount with the code before paying.'),('existing-user','returning','Sign in with the account you have used before. Check the eligible subtotal after any seller discounts. A first-order offer may disappear after sign-in.')]:
@@ -127,7 +146,37 @@ def write_guides(out,base,items,campaigns,now):
 <h2>December promotions (PT)</h2>
 <ul><li>Nov 30 – Dec 3 · Cyber Monday</li><li>Dec 7–13 · Gift Season / Christmas Sale</li><li>Dec 15–18 · Snowfall Offers / Sunshine Savings / Los Reyes Magos</li><li>Dec 20–23 · Brand Day</li><li>Payday · Dec 25–28 in the UK and Dec 26–29 in Saudi Arabia, the UAE, Kuwait, Oman, Qatar and Bahrain.</li></ul>
 <h2>Coupon validity dates</h2>'''+'Campaigns supplied to this guide, not a complete store calendar. Both dates are inclusive in the time zone shown. Scheduled refreshes may be delayed.<ul>'+''.join(cal)+'</ul>'
-    docs['coupon-calculator']='Compare offers for an eligible subtotal in USD. Choose the offer pool, not the currency of your cart. A US offer requires a US delivery address.<label>Offer pool<select id="market"><option value="global">Global</option><option value="en-US">USA exclusive</option></select></label><label>Account<select id="buyer"><option value="returning">Returning</option><option value="new">New</option></select></label><label>Eligible subtotal (USD)<input type="number" min="0" step="0.01" value="100" id="sum"></label><output id="result" aria-live="polite"></output><p>Estimates exclude delivery charges and taxes. The highest eligible discount is selected without stacking codes. Account restrictions may still apply.</p><script src="../calculator.js" defer></script>'
+    calculator_intro='Find the largest single AliExpress coupon discount for your eligible subtotal in USD. Compare Global and US offers for new and returning customers.'
+    docs['coupon-calculator']=f'''
+<p>{calculator_intro}</p>
+<noscript><p>Enable JavaScript to calculate a custom amount, or use the examples below to compare discounts by hand.</p></noscript>
+<label>Offer pool<select id="market"><option value="global">Global</option><option value="en-US">USA exclusive</option></select></label>
+<label>Account<select id="buyer"><option value="returning">Returning</option><option value="new">New</option></select></label>
+<label>Eligible subtotal (USD)<input type="number" min="0" step="0.01" value="100" id="sum"></label>
+<output id="result" aria-live="polite"></output>
+<p>The estimate covers merchandise only. Shipping and tax can change the final amount you pay.</p>
+
+<h2>Which amount should I enter?</h2>
+<p>Start with the items that qualify for the promotion. Subtract any store discounts already applied to those items. Leave out delivery fees, taxes and products excluded from the offer. If the checkout shows a different currency, check the eligible amount in US dollars before entering it here.</p>
+<p class="example">Suppose your cart contains $68 in products. One $8 item is excluded and the seller takes $2 off the remaining items. Enter <b>$58</b>, even if a $5 delivery fee brings your order total above $60.</p>
+
+<h2>Compare sample baskets</h2>
+<p>We check a $30 Global basket for both new and returning customers, then compare a returning customer’s $100 basket across the Global and US lists. Only examples with a matching code appear below.</p>
+{calculator_examples(items)}
+<p>Choose <b>New</b> if your account qualifies for a first order. Otherwise choose <b>Returning</b>. The calculator considers offers for that account type and offers with no stated account restriction. It selects one code at a time, so the discounts in different rows do not add together.</p>
+<p>USA exclusive offers require a US shipping address. Global offers can also have country restrictions. Check the campaign dates and delivery address before applying a code.</p>
+<a href="../en-US/">Check US offers and dates</a>
+
+<h2>Why can one cent change the result?</h2>
+<p>Look closely at the minimum. For an offer marked <em>over $50</em>, the first qualifying subtotal is $50.01. An offer marked <em>$50 or more</em> includes $50 exactly. Rounding an amount up can make the calculator suggest a code that checkout will decline.</p>
+
+<h2>Is it worth adding an item?</h2>
+<p>Compare the estimated subtotals before and after adding the item. Suppose your $48 basket already gets $3 off, leaving $45. Adding a $4 item unlocks a $6 discount, bringing the new subtotal to $46. You spend $1 more for the extra item. Check whether shipping changes before deciding.</p>
+
+<h2>What if the code doesn’t work?</h2>
+<p>“No matching offer” means none of the listed codes fit the selected pool, account and amount. If a suggested code fails at checkout, check for excluded items, a change in seller discounts or a campaign that has run out of redemptions. Confirm the discount in the order summary before paying.</p>
+<a href="../coupon-not-working/">Check common coupon errors</a>
+<script src="../calculator.js" defer></script>'''
     about_intro='AliExpressCodes is an independent guide to AliExpress promo codes. We help shoppers compare discounts by delivery country, order value and account type.'
     docs['about']=f'''
 <p>{about_intro}</p>
@@ -154,12 +203,13 @@ def write_guides(out,base,items,campaigns,now):
 '''
     docs['contact']='To report a code that no longer works, include the code, destination country and exact error message. Reports are public. Never post order numbers, addresses, account details or payment information.<p><a href="https://github.com/AliExpressCodes/aliexpress-promo-code/issues/new">Report a problem on GitHub</a></p><p>For delivery, returns or refunds, open the order in your AliExpress account. We cannot handle individual orders.</p>'
     docs['review-policy']='The publisher supplies campaign terms. The build checks dates, duplicate entries, discount amounts and minimums. A date check is not a checkout test.<h2>What the data means</h2><p>Global is a list label, not worldwide eligibility. “Any” means no specific buyer type was supplied. A null verification date means no checkout check is recorded. The update date refers to an editorial change, not a successful purchase.</p><h2>Corrections</h2><p>Use the contact page to report restrictions. An editor can correct the threshold or disable an offer. Scheduled builds remove expired codes from listings, the calculator and the feed.</p>'
+    intros={'about':about_intro,'coupon-calculator':calculator_intro}
     for key,body in docs.items():
         path=out/key
         path.mkdir(exist_ok=True)
         title='About AliExpressCodes and our coupon guides' if key=='about' else 'AliExpress · '+titles[key]
         url=base+'/'+key+'/'
-        desc=e(about_intro if key=='about' else body.split('<')[0][:160])
+        desc=e(intros.get(key,body.split('<',1)[0][:160]))
         schema=json.dumps({'@context':'https://schema.org','@type':{'about':'AboutPage','contact':'ContactPage'}.get(key,'WebPage'),'url':url,'name':title,'breadcrumb':crumbs(base,url,title)})
         (path/'index.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><link rel="stylesheet" href="../style.css">{verification()}<script type="application/ld+json">{schema}</script><body><a href="../">← Global promo codes</a><main class="reference"><section class="guide"><h1>{title}</h1><small>Updated {modified} · Publisher supplied · Not checkout tested</small>{body}</section></main>{guides(base)}</body></html>'''.replace('</ul></p>','</ul>').replace('</script></p>','</script>'))
 

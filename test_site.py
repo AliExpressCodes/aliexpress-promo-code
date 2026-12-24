@@ -14,6 +14,16 @@ with tempfile.TemporaryDirectory() as d:
     for instant,total,us in [('2026-12-03T07:59:59+00:00',0,0),('2026-12-03T08:00:00+00:00',0,7),(current,11,18),('2027-01-01T07:59:59+00:00',11,18),('2027-01-01T08:00:00+00:00',11,11),('2027-01-02T00:00:00+00:00',0,0)]:
         pages=build(instant)
         assert len(pages)==14
+        calc=(root/'_site/coupon-calculator/index.html').read_text()
+        assert '<link rel="canonical" href="https://example.org/shop/coupon-calculator/">' in calc
+        assert 'Which amount should I enter?' in calc and '../calculator.js' in calc
+        assert ('IFP0ZHTK</code> saves $9 and brings the subtotal to <b>$91</b>' in calc)==bool(total)
+        assert ('IFPEWTV9</code> saves $14 and brings the subtotal to <b>$86</b>' in calc)==(us>total)
+        if total:
+            assert 'IFPYJ3GC</code> saves $6 and brings the subtotal to <b>$24</b>' in calc
+            assert 'IFPYJ3GC</code> saves $2 and brings the subtotal to <b>$28</b>' in calc
+        if not us:
+            assert 'No listed codes match' in calc and 'IFP' not in calc
         for loc,s in pages.items():
             n=us if loc=='en-US' else total
             if loc=='_site':
